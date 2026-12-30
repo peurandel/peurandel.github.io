@@ -52,7 +52,7 @@ const html = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${titleEn} — Suit Devlog</title>
+  <title>${titleEn} — prdSuit</title>
   <meta name="description" content="${titleEn}">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,13 +66,14 @@ const html = `<!DOCTYPE html>
     <div class="container nav-inner">
       <a class="brand" href="../index.html">
         <img src="../assets/img/favicon.svg" alt="Suit emblem">
-        <span>SUIT</span>
-        <span class="brand-meta">peurandel.github.io</span>
+        <span>prdSuit</span>
+        <span class="brand-meta">Suit Project</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="../index.html"><span class="lang-ko">개요</span><span class="lang-en">Overview</span></a>
         <a href="index.html" class="active"><span class="lang-ko">포스트</span><span class="lang-en">Posts</span></a>
         <a href="../docs/index.html"><span class="lang-ko">위키·독스</span><span class="lang-en">Docs</span></a>
+        <a href="../stats.html"><span class="lang-ko">방문자</span><span class="lang-en">Stats</span></a>
         <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="nav-controls">
@@ -109,7 +110,7 @@ const html = `<!DOCTYPE html>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© 2026 peurandel · Suit Project Ecosystem</span>
+      <span>© 2026 prdSuit</span>
       <div class="footer-links">
         <a href="index.html">Posts</a>
         <a href="../docs/index.html">Docs</a>
@@ -120,6 +121,7 @@ const html = `<!DOCTYPE html>
 
   <script src="../assets/js/data.js"></script>
   <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/visitor.js"></script>
 </body>
 </html>
 `;

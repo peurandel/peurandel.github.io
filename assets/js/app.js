@@ -107,7 +107,7 @@
         (repo) => `
         <article class="repo-card">
           <div class="repo-card-top">
-            <span class="repo-name">peurandel/${repo.name}</span>
+            <span class="repo-name">prdSuit / ${repo.name}</span>
             <span class="badge ${repo.visibility === "Private" ? "badge-private" : "badge-public"}">${repo.visibility}</span>
           </div>
           <p class="repo-role">${lang === "ko" ? repo.roleKo : repo.roleEn}</p>

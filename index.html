@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Suit — 우주 SF 마인크래프트 서버 프로젝트</title>
+  <title>prdSuit — 우주 SF 마인크래프트 서버 프로젝트</title>
   <meta name="description" content="별도 모드 없이 일반 마인크래프트로 접속하는 우주 SF 멀티플레이 서버 Suit 프로젝트의 소개, 개발 일지, 읽기 쉬운 위키입니다.">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,13 +17,14 @@
     <div class="container nav-inner">
       <a class="brand" href="index.html">
         <img src="assets/img/favicon.svg" alt="Suit emblem">
-        <span>SUIT</span>
-        <span class="brand-meta">peurandel.github.io</span>
+        <span>prdSuit</span>
+        <span class="brand-meta">Suit Project</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="index.html" class="active"><span class="lang-ko">소개</span><span class="lang-en">Overview</span></a>
         <a href="posts/index.html"><span class="lang-ko">개발 일지</span><span class="lang-en">Posts</span></a>
         <a href="docs/index.html"><span class="lang-ko">위키</span><span class="lang-en">Docs</span></a>
+        <a href="stats.html"><span class="lang-ko">방문자</span><span class="lang-en">Stats</span></a>
         <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="nav-controls">
@@ -60,6 +61,11 @@
             <a class="btn btn-secondary" href="posts/index.html">
               <span class="lang-ko">개발 일지 보기</span>
               <span class="lang-en">Read Devlog Posts</span>
+            </a>
+            <a class="visitor-chip" href="stats.html" style="align-self:center;padding:0.62rem 0.95rem;background:rgba(16,21,30,0.74);border-color:rgba(226,232,240,0.2);color:#cbd5e1;" aria-label="오늘 방문자 기록 보기">
+              <span class="visitor-dot" aria-hidden="true"></span>
+              <span class="visitor-label" style="color:#94a3b8;">TODAY</span>
+              <strong id="hero-vc-today" class="visitor-num" style="color:#f8fafc;">—</strong>
             </a>
           </div>
         </div>
@@ -175,7 +181,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© 2026 peurandel · Suit Project</span>
+      <span>© 2026 prdSuit</span>
       <div class="footer-links">
         <a href="posts/index.html">Posts</a>
         <a href="docs/index.html">Docs</a>
@@ -186,5 +192,6 @@
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/visitor.js"></script>
 </body>
 </html>

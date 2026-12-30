@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>방문자 기록 — prdSuit</title>
+  <meta name="description" content="prdSuit 공개 사이트의 오늘 방문자, 누적 방문자, 최근 7일 일별 방문 추이 및 페이지별 조회수 기록입니다.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/favicon.svg" alt="prdSuit emblem">
+        <span>prdSuit</span>
+        <span class="brand-meta">Suit Project</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html"><span class="lang-ko">소개</span><span class="lang-en">Overview</span></a>
+        <a href="posts/index.html"><span class="lang-ko">개발 일지</span><span class="lang-en">Posts</span></a>
+        <a href="docs/index.html"><span class="lang-ko">위키</span><span class="lang-en">Docs</span></a>
+        <a href="stats.html" class="active"><span class="lang-ko">방문자</span><span class="lang-en">Stats</span></a>
+        <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-controls">
+        <button id="lang-toggle" class="control-btn" type="button">EN</button>
+        <button id="theme-toggle" class="control-btn" type="button">LIGHT</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="border-top:none;padding-top:4rem;">
+      <div class="container" style="max-width:860px;">
+        <div class="section-header" style="margin-bottom:2rem;">
+          <div>
+            <p class="section-eyebrow">VISITOR LOG</p>
+            <h1 class="section-title">
+              <span class="lang-ko">방문자 기록</span>
+              <span class="lang-en">Visitor Log</span>
+            </h1>
+            <p class="section-subtitle">
+              <span class="lang-ko">오늘 방문자, 누적 방문자, 최근 7일 추이와 페이지별 조회수를 가볍게 확인할 수 있습니다. IP·쿠키·로그인 같은 개인정보는 저장하지 않습니다.</span>
+              <span class="lang-en">Lightweight anonymous visit counts: today, all-time total, 7-day daily trend, and per-page hits. No cookies, IPs, or logins are stored.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="stats-summary-grid">
+          <div class="stats-card">
+            <span class="stats-card-label"><span class="lang-ko">오늘 방문자 (TODAY · KST)</span><span class="lang-en">TODAY (KST)</span></span>
+            <strong id="stats-today" class="stats-card-value">—</strong>
+          </div>
+          <div class="stats-card">
+            <span class="stats-card-label"><span class="lang-ko">누적 방문자 (TOTAL)</span><span class="lang-en">ALL-TIME TOTAL</span></span>
+            <strong id="stats-total" class="stats-card-value">—</strong>
+          </div>
+        </div>
+
+        <div class="docs-section" style="margin-top:1.5rem;">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem;">
+            <h2 style="margin:0;font-size:1.25rem;">
+              <span class="lang-ko">최근 7일 방문 추이</span>
+              <span class="lang-en">Last 7 Days</span>
+            </h2>
+            <span id="stats-range" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-tertiary);"></span>
+          </div>
+          <div id="stats-chart" class="bar-chart" aria-label="7-day visitor bar chart"></div>
+        </div>
+
+        <div class="docs-section">
+          <h2 style="margin:0 0 1rem;font-size:1.25rem;">
+            <span class="lang-ko">페이지별 누적 조회수</span>
+            <span class="lang-en">Page Views</span>
+          </h2>
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th><span class="lang-ko">페이지</span><span class="lang-en">Page</span></th>
+                  <th><span class="lang-ko">경로</span><span class="lang-en">Path</span></th>
+                  <th style="text-align:right;"><span class="lang-ko">조회수</span><span class="lang-en">Views</span></th>
+                </tr>
+              </thead>
+              <tbody id="stats-pages-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout">
+          <span class="lang-ko"><strong>안내:</strong> 같은 브라우저 탭에서 새로고침(F5)할 때는 중복으로 오르지 않도록 한 번만 셉니다. 유입 경로·국가·브라우저 같은 상세 통계가 필요하다면 <code>assets/js/visitor.js</code>의 <code>goatcounterCode</code> 한 줄에 무료 GoatCounter 코드를 넣어 바로 켤 수 있습니다.</span>
+          <span class="lang-en"><strong>Note:</strong> Refreshing the same tab won't double-count visits. For deeper analytics (referrers, countries, browsers), set <code>goatcounterCode</code> in <code>assets/js/visitor.js</code> to connect a free GoatCounter dashboard.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 prdSuit</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="posts/index.html">Posts</a>
+        <a href="docs/index.html">Docs</a>
+        <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/visitor.js"></script>
+</body>
+</html>
