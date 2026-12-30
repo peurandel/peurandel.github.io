@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15-JAR Modular Sci-Fi Minecraft Platform on PostgreSQL SSOT — Suit Devlog</title>
+  <meta name="description" content="How Suit split a monolithic server mod into 15 zero-split-package Fabric JARs, 15 independent Flyway domains, and pure-JDBC PostgreSQL SSOT.">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/favicon.svg" alt="Suit emblem">
+        <span>SUIT</span>
+        <span class="brand-meta">peurandel.github.io</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html"><span class="lang-ko">개요</span><span class="lang-en">Overview</span></a>
+        <a href="index.html" class="active"><span class="lang-ko">포스트</span><span class="lang-en">Posts</span></a>
+        <a href="../docs/index.html"><span class="lang-ko">위키·독스</span><span class="lang-en">Docs</span></a>
+        <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-controls">
+        <button id="lang-toggle" class="control-btn" type="button">EN</button>
+        <button id="theme-toggle" class="control-btn" type="button">LIGHT</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article class="article-wrap">
+      <a class="article-back" href="index.html">← <span class="lang-ko">포스트 목록으로</span><span class="lang-en">Back to Posts</span></a>
+
+      <header class="article-header">
+        <div class="post-meta" style="justify-content:flex-start;gap:1rem;">
+          <time datetime="2026-12-28">2026-12-28</time>
+          <span>7 min read</span>
+          <span class="badge">Architecture</span>
+          <span class="badge">PostgreSQL</span>
+          <span class="badge">Minecraft 26.3</span>
+        </div>
+        <h1>
+          <span class="lang-ko">15개의 독립 Fabric JAR과 PostgreSQL SSOT로 우주 SF 마인크래프트 플랫폼 설계하기</span>
+          <span class="lang-en">Designing a 15-JAR Modular Sci-Fi Minecraft Platform on PostgreSQL SSOT</span>
+        </h1>
+        <p style="color:var(--text-secondary);margin:0;font-size:1.02rem;">
+          <span class="lang-ko">모놀리식 모드에서 벗어나 3계층 DAG, 독립 Flyway 15도메인(58+58 SQL), 순수 JDBC R/W 벌크헤드, 75개 불변조건을 정립한 핵심 의사결정 기록.</span>
+          <span class="lang-en">Core architectural decisions behind splitting a monolithic mod into a 3-tier 15-JAR DAG, 15 isolated Flyway domains (58+58 SQL), pure-JDBC R/W bulkheads, and 75 invariants.</span>
+        </p>
+      </header>
+
+      <div class="article-body">
+        <h2>
+          <span class="lang-ko">1. 왜 15개의 독립 Fabric JAR로 쪼갰는가</span>
+          <span class="lang-en">1. Why Split Into 15 Independent Fabric JARs?</span>
+        </h2>
+        <p class="lang-ko">
+          경제(바자·경매), 3D 보호구역·플라즈마 방어막, SF 탄도 전투, 외골격 슈트, 모선 의회, 행성 궤도 보안, 운영 제어면까지 단일 JAR에 담으면 코드 결합과 장애 반경이 기하급수적으로 커집니다. Suit는 <code>ADR-017</code>에서 플랫폼을 <strong>Core(1) → Service(11) → Feature(3)</strong> 3계층으로 분해하고, 모든 모듈이 고유 <code>fabric.mod.json</code>, <code>ServiceLoader</code> 부트스트랩, 전용 패키지 루트를 소유하도록 강제했습니다.
+        </p>
+        <p class="lang-en">
+          Packing an orderbook economy, 3D plasma shields, ballistic combat, exosuits, Mothership governance, orbital security, and ops controls into a single JAR turns every refactor into a blast-radius gamble. Under <code>ADR-017</code>, Suit decomposes the platform into <strong>1 Core + 11 Service + 3 Feature</strong> independent Fabric JARs, each owning its package namespace (0 split packages) and <code>ServiceLoader</code> bootstrap.
+        </p>
+<pre><code>                       ┌─► :suit-economy
+                       ├─► :suit-storage
+                       ├─► :suit-news-quest
+:suit-core ────────────┼─► :suit-social ──► :suit-zone ──► :suit-combat ──► :suit-exosuit
+                       │                               ├──► :suit-vessel-core ──► :suit-mothership ──► :suit-research
+                       │                               │                                          └──► :suit-planets
+                       │                               └────────────────────────► :suit-guild-ships
+                       ├─► :suit-ops
+                       └─► :suit-discord</code></pre>
+        <p class="lang-ko">
+          결과적으로 <code>:suit-economy</code>, <code>:suit-storage</code>, <code>:suit-news-quest</code>, <code>:suit-ops</code>, <code>:suit-discord</code>, <code>:suit-exosuit</code>, <code>:suit-planets</code> 사이에는 직접 컴파일 의존성이 <strong>0건</strong>입니다. 교차 기능 연동(예: 통합 수령함 <code>/claim</code>, 경매장 슈트 검사, 운영 감사)은 모두 <code>:suit-core</code>의 SPI 포트와 <code>CapabilityRegistry</code>를 통해서만 연결됩니다.
+        </p>
+        <p class="lang-en">
+          Leaf modules such as <code>:suit-economy</code>, <code>:suit-storage</code>, <code>:suit-exosuit</code>, and <code>:suit-planets</code> share <strong>zero compile-time dependencies</strong>. Cross-domain flows (unified <code>/claim</code> inbox, auction item inspection, ops auditing) wire strictly through SPI ports hosted in <code>:suit-core</code>.
+        </p>
+
+        <h2>
+          <span class="lang-ko">2. ORM을 버리고 순수 JDBC + R/W 벌크헤드로 전환한 이유</span>
+          <span class="lang-en">2. Dropping ORM for Pure JDBC and R/W Bulkhead Pools</span>
+        </h2>
+        <p class="lang-ko">
+          게임 경제와 에스크로 원장에서는 행 잠금 순서(<code>SELECT ... FOR UPDATE</code>), 직렬화 실패 재시도(<code>SQLState 40001</code>), <code>Savepoint</code> 격리가 곧 아이템 복사 방지와 직결됩니다. <code>ADR-025</code>와 <code>ADR-026</code>에서 Exposed ORM 의존성을 제거해 <code>:suit-core</code> JiJ 번들을 10개로 경량화하고, 순수 JDBC <code>SuitTransaction</code> 위에 동일 Primary HikariCP 읽기/쓰기 풀(<code>suit-pg-pool</code> / <code>suit-pg-read-pool</code>)을 분리했습니다.
+        </p>
+        <p class="lang-en">
+          In a player-driven economy, exact row-lock ordering (<code>SELECT ... FOR UPDATE</code>), pre-commit <code>40001</code> retry semantics, and <code>Savepoint</code> isolation directly decide whether dupes or deadlocks occur. In <code>ADR-025</code> and <code>ADR-026</code>, we replaced the ORM layer with pure-JDBC <code>SuitTransaction</code> (shrinking core JiJ bundles to 10 JARs) and split HikariCP into separate read and write bulkhead pools against the primary PostgreSQL 16 instance.
+        </p>
+        <div class="callout">
+          <span class="lang-ko"><strong>핵심 스레드 경계 (<code>INV-THR-001 ~ 003</code>):</strong> 모든 PostgreSQL 및 블로킹 I/O는 <code>Dispatchers.IO</code>에서 수행하며, 플레이어 인벤토리·월드·GUI 상태는 오직 메인 서버 스레드(<code>server.execute</code>)에서만 세션 재검증 후 갱신합니다.</span>
+          <span class="lang-en"><strong>Thread Boundary Rule (<code>INV-THR-001 ~ 003</code>):</strong> All PostgreSQL and blocking I/O run strictly on <code>Dispatchers.IO</code>, while inventory, world, and GUI mutations run exclusively on the Minecraft server thread after re-verifying the live player session.</span>
+        </div>
+
+        <h2>
+          <span class="lang-ko">3. 15개 독립 Flyway 히스토리와 58+58 실데이터 롤백 검증</span>
+          <span class="lang-en">3. 15 Isolated Flyway Domains &amp; 58+58 Reversible Migrations</span>
+        </h2>
+        <p class="lang-ko">
+          단일 스키마 히스토리 테이블을 쓰면 모듈 단위 배포나 롤백이 막힙니다. Suit는 15개 DB 소유 모듈이 각자 <code>flyway_history_&lt;domain&gt;</code>과 <code>db/migration/&lt;domain&gt;/</code> 및 대응하는 <code>db/rollback/&lt;domain&gt;/</code> SQL을 소유합니다. 통합 테스트(<code>ModularJarArchitectureIntegrationTest</code>)는 실제 PostgreSQL 16에 데이터를 적재한 상태에서 <strong>58개 마이그레이션 전체의 UP → DOWN → RE-UP</strong>을 자동 검증합니다.
+        </p>
+        <p class="lang-en">
+          Every DB-owning module maintains its own <code>flyway_history_&lt;domain&gt;</code> table, forward SQL under <code>db/migration/&lt;domain&gt;/</code>, and explicit rollback SQL under <code>db/rollback/&lt;domain&gt;/</code>. Our integration suite executes a full <strong>58-migration UP → DOWN → RE-UP</strong> cycle with live seed data against PostgreSQL 16.
+        </p>
+
+        <h2>
+          <span class="lang-ko">4. 결과 요약</span>
+          <span class="lang-en">4. Verified Baseline</span>
+        </h2>
+        <ul>
+          <li><strong>15 Production JARs:</strong> <code>verifyModuleJars</code> enforces zero split packages and exact internal version bounds.</li>
+          <li><strong>PROD Fail-Closed Boot:</strong> 7 always-critical modules (<code>core</code>, <code>social</code>, <code>zone</code>, <code>combat</code>, <code>research</code>, <code>ops</code>, <code>guild-ships</code>) + conditional <code>planets</code> refuse to start degraded.</li>
+          <li><strong>75/75 Invariants Verified:</strong> Backed by 544/544 JUnit tests (0 skipped) including multi-thread concurrency barriers.</li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 peurandel · Suit Project Ecosystem</span>
+      <div class="footer-links">
+        <a href="index.html">Posts</a>
+        <a href="../docs/index.html">Docs</a>
+        <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

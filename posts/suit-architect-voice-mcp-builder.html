@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suit Architect: Voice/Vision AI &amp; Local MCP 3D Builder — Suit Devlog</title>
+  <meta name="description" content="Designing Suit Architect: a zero-JiJ Minecraft 26.3 3D building workspace with Gemini Live barge-in voice/vision, loopback MCP bridge, and MSPT-safe server bridge.">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/favicon.svg" alt="Suit emblem">
+        <span>SUIT</span>
+        <span class="brand-meta">peurandel.github.io</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html"><span class="lang-ko">개요</span><span class="lang-en">Overview</span></a>
+        <a href="index.html" class="active"><span class="lang-ko">포스트</span><span class="lang-en">Posts</span></a>
+        <a href="../docs/index.html"><span class="lang-ko">위키·독스</span><span class="lang-en">Docs</span></a>
+        <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-controls">
+        <button id="lang-toggle" class="control-btn" type="button">EN</button>
+        <button id="theme-toggle" class="control-btn" type="button">LIGHT</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article class="article-wrap">
+      <a class="article-back" href="index.html">← <span class="lang-ko">포스트 목록으로</span><span class="lang-en">Back to Posts</span></a>
+
+      <header class="article-header">
+        <div class="post-meta" style="justify-content:flex-start;gap:1rem;">
+          <time datetime="2026-12-29">2026-12-29</time>
+          <span>6 min read</span>
+          <span class="badge">AI &amp; MCP</span>
+          <span class="badge">Minecraft 26.3</span>
+          <span class="badge">Architecture</span>
+        </div>
+        <h1>
+          <span class="lang-ko">Suit Architect: 실시간 보이스/비전 AI와 로컬 MCP로 구현한 3D 건축 워크스페이스</span>
+          <span class="lang-en">Suit Architect: Real-Time Voice/Vision AI &amp; Local MCP 3D Building Workspace</span>
+        </h1>
+        <p style="color:var(--text-secondary);margin:0;font-size:1.02rem;">
+          <span class="lang-ko">Suit 모선과 행성 시설을 빠르게 설계하기 위해 만든 비 Jar-in-Jar 3모듈 3D 고스트 빌더, Gemini Live Barge-in, 127.0.0.1 MCP 브리지 아키텍처.</span>
+          <span class="lang-en">How we built a non-intrusive 3-module 3D ghost builder with Gemini Live barge-in voice/vision, a loopback MCP server, and MSPT-throttled server placement.</span>
+        </p>
+      </header>
+
+      <div class="article-body">
+        <h2>
+          <span class="lang-ko">1. 비침투(Zero-JiJ) 3모듈 설계</span>
+          <span class="lang-en">1. Zero-JiJ, Zero-Intrusion Three-Module Design</span>
+        </h2>
+        <p class="lang-ko">
+          대규모 우주 SF 모선 격납고나 행성 전초기지를 수작업으로만 짓기엔 한계가 큽니다. 하지만 건축 도구가 <code>peurandel/suit</code> 서버 본체에 의존성을 끼워 넣거나 일반 바닐라 플레이어 접속을 깨뜨려서는 안 됩니다. <code>suit-architect</code>는 <code>:protocol</code>(순수 JVM) · <code>:client</code> · <code>:server-bridge</code> 3모듈로 나뉘며, 배포 JAR 모두 <code>META-INF/jars</code>가 <strong>0건</strong>입니다.
+        </p>
+        <p class="lang-en">
+          Designing orbital mothership hangars and planetary outposts block-by-block doesn't scale—yet build tooling must never pollute the core <code>suit</code> server or break vanilla clients. <code>suit-architect</code> splits cleanly into <code>:protocol</code> (pure JVM), <code>:client</code>, and optional <code>:server-bridge</code>, shipping <strong>0 nested <code>META-INF/jars</code></strong>.
+        </p>
+
+        <h2>
+          <span class="lang-ko">2. 3D 고스트 레이어 + 멀티모달 보이스 Barge-in</span>
+          <span class="lang-en">2. 3D Ghost Layers + Real-Time Voice/Vision Barge-in</span>
+        </h2>
+        <p class="lang-ko">
+          블록을 월드에 바로 쓰지 않고 <code>ProceduralBuilderEngine</code>(15종 프리미티브)과 <code>BuildLayerStack</code> 위에서 3D 고스트 프리뷰를 먼저 렌더링합니다. <code>V</code>(Push-to-Talk) 또는 <code>B</code>(VAD)로 말하면 Gemini Live(16kHz/24kHz PCM + 1 FPS 뷰포트 JPEG)나 OpenAI Realtime, 혹은 방화벽 환경의 HTTP REST 폴백이 현재 시선을 보고 레이어를 즉시 수정하며, 말하는 순간 기존 AI 발화를 중단하는 Barge-in을 지원합니다.
+        </p>
+        <p class="lang-en">
+          Edits never mutate the world blindly. Instead, <code>ProceduralBuilderEngine</code> (15 primitives) and <code>BuildLayerStack</code> render live 3D ghost previews. Holding <code>V</code> (PTT) or toggling <code>B</code> (VAD) streams voice and 1 FPS viewport snapshots to Gemini Live, OpenAI Realtime, or an HTTP REST fallback—supporting instant barge-in so speaking immediately interrupts and redirects the build before you hit <code>K</code> to commit.
+        </p>
+
+        <h2>
+          <span class="lang-ko">3. 127.0.0.1 베어러 토큰 로컬 MCP &amp; MSPT 적응형 서버 브리지</span>
+          <span class="lang-en">3. Loopback Bearer-Token MCP &amp; MSPT-Throttled Server Bridge</span>
+        </h2>
+        <ul>
+          <li><strong>Local MCP Bridge:</strong> Binds strictly to <code>127.0.0.1</code> with a CSPRNG session bearer token written to <code>0600</code> permissions, allowing external coding agents (like Antigravity) to compose blueprints, layers, and palettes directly inside the running client.</li>
+          <li><strong>Server Protection:</strong> <code>:server-bridge</code> negotiates via optional <code>CustomPacketPayload</code> (0 impact on vanilla players), throttles placement automatically when <code>MSPT &gt; 35ms</code>, enforces per-op block caps and 30-step server Undo, and rolls back uncommitted ops on disconnect or <code>F9</code> panic.</li>
+          <li><strong>Suit Soft Hooks:</strong> Integrates with Zanzibar permissions, <code>:suit-zone</code> boundaries, Polymer palettes, and <code>.nbt</code> / <code>.schem</code> / Suit BPO codecs purely via runtime soft hooks.</li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 peurandel · Suit Project Ecosystem</span>
+      <div class="footer-links">
+        <a href="index.html">Posts</a>
+        <a href="../docs/index.html">Docs</a>
+        <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

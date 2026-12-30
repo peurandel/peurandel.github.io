@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Posts — Suit Project · peurandel</title>
+  <meta name="description" content="Engineering devlog and technical deep dives for the Suit Minecraft 26.3 Fabric platform, PostgreSQL SSOT, Mixin governance, and AI/MCP tooling.">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/favicon.svg" alt="Suit emblem">
+        <span>SUIT</span>
+        <span class="brand-meta">peurandel.github.io</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html"><span class="lang-ko">개요</span><span class="lang-en">Overview</span></a>
+        <a href="index.html" class="active"><span class="lang-ko">포스트</span><span class="lang-en">Posts</span></a>
+        <a href="../docs/index.html"><span class="lang-ko">위키·독스</span><span class="lang-en">Docs</span></a>
+        <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-controls">
+        <button id="lang-toggle" class="control-btn" type="button">EN</button>
+        <button id="theme-toggle" class="control-btn" type="button">LIGHT</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="border-top:none;padding-top:4rem;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:2rem;">
+          <div>
+            <p class="section-eyebrow">DEVLOG ARCHIVE</p>
+            <h1 class="section-title">
+              <span class="lang-ko">엔지니어링 포스트 &amp; 개발 기록</span>
+              <span class="lang-en">Engineering Posts &amp; Devlog</span>
+            </h1>
+            <p class="section-subtitle">
+              <span class="lang-ko">Suit 플랫폼 설계, 동시성·불변조건 검증, Minecraft 26.3 Mixin 현대화, AI·MCP 툴링 개발기를 기록합니다.</span>
+              <span class="lang-en">Deep dives on modular architecture, PostgreSQL concurrency invariants, Minecraft 26.3 Mixin hygiene, and AI/MCP developer tooling.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="dag-controls" style="margin-bottom:0;" role="tablist" aria-label="Filter posts by tag">
+            <button type="button" class="filter-tab active" data-post-tag="All">All</button>
+            <button type="button" class="filter-tab" data-post-tag="Architecture">Architecture</button>
+            <button type="button" class="filter-tab" data-post-tag="PostgreSQL">PostgreSQL</button>
+            <button type="button" class="filter-tab" data-post-tag="Minecraft 26.3">Minecraft 26.3</button>
+            <button type="button" class="filter-tab" data-post-tag="Verification">Verification</button>
+            <button type="button" class="filter-tab" data-post-tag="AI & MCP">AI &amp; MCP</button>
+          </div>
+          <input id="post-search" class="search-input" type="search" placeholder="Search posts..." aria-label="Search posts">
+        </div>
+
+        <div id="posts-grid" class="posts-grid" data-posts-mode="archive"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 peurandel · Suit Project Ecosystem</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../docs/index.html">Docs</a>
+        <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

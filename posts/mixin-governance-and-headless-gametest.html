@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero Reflection, Zero @Redirect: Governing 49 Mixins with 32 Headless GameTests — Suit Devlog</title>
+  <meta name="description" content="How Suit enforces zero-reflection, zero-@Redirect Mixin governance with javap SHA-256 baselines and 32 Headless Server GameTests on Minecraft 26.3.">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/favicon.svg" alt="Suit emblem">
+        <span>SUIT</span>
+        <span class="brand-meta">peurandel.github.io</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html"><span class="lang-ko">개요</span><span class="lang-en">Overview</span></a>
+        <a href="index.html" class="active"><span class="lang-ko">포스트</span><span class="lang-en">Posts</span></a>
+        <a href="../docs/index.html"><span class="lang-ko">위키·독스</span><span class="lang-en">Docs</span></a>
+        <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-controls">
+        <button id="lang-toggle" class="control-btn" type="button">EN</button>
+        <button id="theme-toggle" class="control-btn" type="button">LIGHT</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article class="article-wrap">
+      <a class="article-back" href="index.html">← <span class="lang-ko">포스트 목록으로</span><span class="lang-en">Back to Posts</span></a>
+
+      <header class="article-header">
+        <div class="post-meta" style="justify-content:flex-start;gap:1rem;">
+          <time datetime="2026-12-24">2026-12-24</time>
+          <span>6 min read</span>
+          <span class="badge">Minecraft 26.3</span>
+          <span class="badge">Verification</span>
+          <span class="badge">Architecture</span>
+        </div>
+        <h1>
+          <span class="lang-ko">리플렉션 0건·@Redirect 0건: 49종 Mixin과 32개 Headless GameTest로 지키는 서버 무결성</span>
+          <span class="lang-en">Zero Reflection, Zero @Redirect: Governing 49 Mixins with 32 Headless GameTests</span>
+        </h1>
+        <p style="color:var(--text-secondary);margin:0;font-size:1.02rem;">
+          <span class="lang-ko">모드 충돌과 버전 업그레이드 리스크의 주범인 Mixin을 코드 규약, 바이트코드 해시 베이스라인, 7초 Headless 서버 테스트로 통제한 방법.</span>
+          <span class="lang-en">Taming Mixin drift and mod conflicts through automated Gradle checks, javap SHA-256 vanilla target baselines, and a 7-second Headless Server GameTest loop.</span>
+        </p>
+      </header>
+
+      <div class="article-body">
+        <h2>
+          <span class="lang-ko">1. Mixin은 필요한 최소한의 "Thin Shell"로만</span>
+          <span class="lang-en">1. Keep Every Mixin a Thin Shell</span>
+        </h2>
+        <p class="lang-ko">
+          대규모 Fabric 서버 모드에서 <code>@Redirect</code>와 <code>@Overwrite</code>는 Lithium 같은 최적화 모드와 충돌하는 1순위 원인이고, 런타임 리플렉션(<code>setAccessible</code>)은 JVM 업그레이드 시 조용히 깨집니다. Suit는 <code>ADR-026</code>에서 모든 Mixin에 세 가지 하드 규칙을 CI 게이트(<code>verifyMixinConventions</code>)로 강제했습니다.
+        </p>
+        <p class="lang-en">
+          In large Fabric servers, <code>@Redirect</code> and <code>@Overwrite</code> are the #1 source of incompatibility with optimization mods like Lithium, while runtime reflection silently rots across JDK and Minecraft upgrades. Under <code>ADR-026</code>, Suit enforces three hard rules via the <code>verifyMixinConventions</code> Gradle gate:
+        </p>
+        <ul>
+          <li><strong>Zero <code>@Redirect</code> &amp; Zero <code>@Overwrite</code>:</strong> Replaced with composable MixinExtras injectors (<code>@WrapOperation</code>, <code>@ModifyExpressionValue</code>) and Fabric lifecycle events where possible.</li>
+          <li><strong>Zero Reflection:</strong> Even Brigadier command-tree mutations and vanilla command unloading use non-reflective duck interfaces (<code>BrigadierCommandNodeMixin</code> + <code>SuitMutableCommandNodeDuck</code>).</li>
+          <li><strong>Java-First Mixin Rule:</strong> All newly authored Mixins are pure Java thin shells delegating immediately into Kotlin domain guards (currently <strong>34 Java + 15 shrink-only legacy Kotlin = 49 Mixins</strong> across 6 modules).</li>
+        </ul>
+
+        <h2>
+          <span class="lang-ko">2. <code>javap</code> SHA-256 바닐라 타깃 베이스라인</span>
+          <span class="lang-en">2. Tracking Vanilla Drift With <code>javap</code> SHA-256 Baselines</span>
+        </h2>
+        <p class="lang-ko">
+          Minecraft가 향후 <code>27.x</code>로 올라갈 때 어떤 Mixin 타깃 바닐라 메서드가 변경되었는지 즉시 찾아낼 수 있도록 <code>scripts/mixin_manifest.py --check</code>가 모든 Mixin 타깃 클래스·메서드의 <code>javap</code> 시그니처 SHA-256 해시를 베이스라인 JSON과 대조하고 <code>MIXIN_MANIFEST.md</code>를 자동 유지합니다.
+        </p>
+        <p class="lang-en">
+          To make future Minecraft upgrades surgical instead of guesswork, <code>scripts/mixin_manifest.py --check</code> hashes every targeted vanilla method's <code>javap</code> signature into a checked-in baseline JSON and keeps <code>MIXIN_MANIFEST.md</code> synchronized in CI.
+        </p>
+<pre><code>./gradlew verifyMixinConventions --no-daemon
+python3 scripts/mixin_manifest.py --check
+./gradlew runGameTest --no-daemon</code></pre>
+
+        <h2>
+          <span class="lang-ko">3. 7초 만에 끝나는 Headless Server GameTest (32/32)</span>
+          <span class="lang-en">3. Real-World Proof in 7 Seconds: 32 Headless GameTests</span>
+        </h2>
+        <p class="lang-ko">
+          단위 테스트만으로는 Mixin 주입 성공 여부나 MC 26.3 실제 틱 루프·엔티티 상호작용(호퍼, 창, 구리 골렘, 노틸러스, 슈트 전시장, 네이티브 Dialog, 네더 천장 개방 데이터팩)을 증명할 수 없습니다. <code>:suit-integration-tests</code>의 <code>SuitMixinRegressionGameTest</code>는 GUI 없는 Headless MC 26.3 서버를 띄워 15개 모듈 전체 로드, 49종 Mixin 적용, 실제 월드 행위 회귀 <strong>32/32</strong>를 약 <strong>7.0초</strong> 만에 검증합니다.
+        </p>
+        <p class="lang-en">
+          Unit tests alone cannot prove that a Mixin actually applies or behaves accurately inside the live Minecraft 26.3 tick loop. <code>SuitMixinRegressionGameTest</code> boots a real headless MC 26.3 server, loads all 15 JARs, audits all 49 Mixins, and runs <strong>32/32</strong> live-world behavioral assertions (including zones, containers, showroom despawn deferral, native Dialogs, and the open-ceiling Nether datapack) in roughly <strong>7 seconds</strong>.
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 peurandel · Suit Project Ecosystem</span>
+      <div class="footer-links">
+        <a href="index.html">Posts</a>
+        <a href="../docs/index.html">Docs</a>
+        <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>
