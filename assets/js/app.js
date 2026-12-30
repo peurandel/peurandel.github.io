@@ -255,11 +255,21 @@
         const sRect = srcEl.getBoundingClientRect();
         const dRect = dstEl.getBoundingClientRect();
 
-        const x1 = sRect.right - canvasRect.left;
-        const y1 = sRect.top + sRect.height / 2 - canvasRect.top;
-        const x2 = dRect.left - canvasRect.left - 3;
-        const y2 = dRect.top + dRect.height / 2 - canvasRect.top;
-        const dx = Math.max(24, (x2 - x1) * 0.48);
+        const sameCol = Math.abs(sRect.left - dRect.left) < 12;
+        let pathD;
+        if (sameCol) {
+          const cx = sRect.left + sRect.width / 2 - canvasRect.left;
+          const y1 = sRect.bottom - canvasRect.top;
+          const y2 = dRect.top - canvasRect.top - 4;
+          pathD = `M ${cx} ${y1} L ${cx} ${y2}`;
+        } else {
+          const x1 = sRect.right - canvasRect.left;
+          const y1 = sRect.top + sRect.height / 2 - canvasRect.top;
+          const x2 = dRect.left - canvasRect.left - 3;
+          const y2 = dRect.top + dRect.height / 2 - canvasRect.top;
+          const dx = Math.max(24, (x2 - x1) * 0.48);
+          pathD = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+        }
 
         let cls = "dag-edge";
         let marker = "url(#arrow-default)";
@@ -278,7 +288,7 @@
           cls += " is-dim";
         }
 
-        return `<path class="${cls}" d="M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}" marker-end="${marker}" />`;
+        return `<path class="${cls}" d="${pathD}" marker-end="${marker}" />`;
       })
       .join("");
 
