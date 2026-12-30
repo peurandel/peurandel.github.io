@@ -33,6 +33,7 @@
     const path = window.location.pathname;
     if (path.endsWith("/stats.html")) return "page-stats";
     if (path.includes("/docs/")) return "page-docs";
+    if (path.includes("/posts/first-15-minutes-gameplay")) return "page-post-first15";
     if (path.includes("/posts/modular-15-jar-architecture")) return "page-post-15-jar";
     if (path.includes("/posts/mixin-governance-and-headless-gametest")) return "page-post-mixin";
     if (path.includes("/posts/suit-architect-voice-mcp-builder")) return "page-post-architect";
@@ -157,6 +158,18 @@
       { key: "page-docs", path: "/docs/", labelKo: "쉬운 위키", labelEn: "Simple Wiki" },
       { key: "page-posts", path: "/posts/", labelKo: "개발 일지 목록", labelEn: "Devlog Archive" },
       {
+        key: "page-post-first15",
+        path: "/posts/first-15-minutes-gameplay.html",
+        labelKo: "모드 없이 즐기는 첫 15분: 보급부터 슈트 조립까지",
+        labelEn: "Your First 15 Minutes: From Supply to First Exosuit",
+      },
+      {
+        key: "page-post-architect",
+        path: "/posts/suit-architect-voice-mcp-builder.html",
+        labelKo: "Suit Architect: 말로 설명하고 미리 보며 기지 짓기",
+        labelEn: "Suit Architect: Voice & Preview 3D Builder",
+      },
+      {
         key: "page-post-15-jar",
         path: "/posts/modular-15-jar-architecture.html",
         labelKo: "왜 서버 하나를 15개 조각으로 나눴을까?",
@@ -167,12 +180,6 @@
         path: "/posts/mixin-governance-and-headless-gametest.html",
         labelKo: "마인크래프트 원본은 최소한만 건드리고 7초 검사",
         labelEn: "Touching Less of Minecraft — 7s Real Server Test",
-      },
-      {
-        key: "page-post-architect",
-        path: "/posts/suit-architect-voice-mcp-builder.html",
-        labelKo: "Suit Architect: 말로 설명하고 미리 보며 기지 짓기",
-        labelEn: "Suit Architect: Voice & Preview 3D Builder",
       },
     ];
 

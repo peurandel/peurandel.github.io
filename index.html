@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>prdSuit — 우주 SF 마인크래프트 서버 프로젝트</title>
-  <meta name="description" content="별도 모드 없이 일반 마인크래프트로 접속하는 우주 SF 멀티플레이 서버 Suit 프로젝트의 소개, 개발 일지, 읽기 쉬운 위키입니다.">
+  <title>prdSuit — 모드 없이 접속하는 우주 SF 마인크래프트 서버</title>
+  <meta name="description" content="별도 모드 설치 없이 일반 마인크래프트로 접속해 우주 모선 거래소, 외골격 슈트 조립, 플라즈마 방어막, 탄도 전투를 즐기는 Suit 서버 공식 소개 사이트입니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="prdSuit">
+  <meta property="og:title" content="prdSuit — 모드 없이 접속하는 우주 SF 마인크래프트 서버">
+  <meta property="og:description" content="우주 모선, 외골격 슈트, 플라즈마 방어막, 바자 거래소. 전역 후 CBT 오픈을 준비 중인 15모듈 우주 SF 마인크래프트 서버 Suit.">
+  <meta property="og:url" content="https://peurandel.github.io/">
+  <meta property="og:image" content="https://peurandel.github.io/assets/img/gameplay-mothership.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,12 +23,14 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="index.html">
-        <img src="assets/img/favicon.svg" alt="Suit emblem">
+        <img src="assets/img/favicon.svg" alt="prdSuit emblem">
         <span>prdSuit</span>
         <span class="brand-meta">Suit Project</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
         <a href="index.html" class="active"><span class="lang-ko">소개</span><span class="lang-en">Overview</span></a>
+        <a href="#gameplay"><span class="lang-ko">플레이</span><span class="lang-en">Gameplay</span></a>
+        <a href="#join"><span class="lang-ko">참여·로드맵</span><span class="lang-en">Join &amp; Roadmap</span></a>
         <a href="posts/index.html"><span class="lang-ko">개발 일지</span><span class="lang-en">Posts</span></a>
         <a href="docs/index.html"><span class="lang-ko">위키</span><span class="lang-en">Docs</span></a>
         <a href="stats.html"><span class="lang-ko">방문자</span><span class="lang-en">Stats</span></a>
@@ -35,34 +44,34 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- 1. Hero (Player-First Value Proposition + Clear Action) -->
     <section class="hero">
       <div class="hero-backdrop" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-content">
-          <p class="hero-kicker">MINECRAFT 26.3 · VANILLA-FRIENDLY SCI&#8209;FI SERVER</p>
+          <p class="hero-kicker">MINECRAFT JAVA · NO CLIENT MODS · PRE-LAUNCH (CBT PLANNED)</p>
           <h1>
             <span class="lang-ko">모드 없이 접속하는<br>우주 SF 마인크래프트, Suit</span>
             <span class="lang-en">Suit — A Space Sci&#8209;Fi<br>Minecraft Server Without Mods</span>
           </h1>
           <p class="hero-lead">
             <span class="lang-ko">
-              일반 마인크래프트만 있으면 우주 모선에 모여 거래하고, 나만의 외골격 슈트를 조립하고, 플라즈마 방어막으로 기지를 지킬 수 있습니다. 돈과 아이템이 절대 복사되거나 사라지지 않도록 15개의 독립 모듈과 안전한 데이터베이스로 단단하게 만들고 있습니다.
+              일반 마인크래프트 그대로 접속해 우주 모선에서 거래하고, 나만의 외골격 슈트를 조립하고, 플라즈마 방어막으로 길드 기지를 지켜 보세요. 현재 핵심 서버 개발과 안전 검증을 마쳤으며, 전역 후 소규모 CBT부터 순차 오픈을 준비하고 있습니다.
             </span>
             <span class="lang-en">
-              Join with ordinary Minecraft to trade aboard a mothership, build custom exosuits, and shield your guild base. Behind the scenes, 15 clean modules and a safe database protect every coin and item from dupes or loss.
+              Join with vanilla Minecraft to trade aboard an orbital mothership, assemble custom exosuits, and defend guild outposts under plasma shields. Core server engineering is verified and preparing for a post-discharge Closed Beta Test.
             </span>
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="docs/index.html">
-              <span class="lang-ko">쉬운 위키 읽어보기</span>
-              <span class="lang-en">Read the Simple Wiki</span>
+            <a class="btn btn-primary" href="#gameplay">
+              <span class="lang-ko">게임 먼저 둘러보기</span>
+              <span class="lang-en">Explore Gameplay</span>
             </a>
-            <a class="btn btn-secondary" href="posts/index.html">
-              <span class="lang-ko">개발 일지 보기</span>
-              <span class="lang-en">Read Devlog Posts</span>
+            <a class="btn btn-secondary" href="#join">
+              <span class="lang-ko">참여 · 오픈 일정</span>
+              <span class="lang-en">How to Join &amp; Status</span>
             </a>
-            <a class="visitor-chip" href="stats.html" style="align-self:center;padding:0.62rem 0.95rem;background:rgba(16,21,30,0.74);border-color:rgba(226,232,240,0.2);color:#cbd5e1;" aria-label="오늘 방문자 기록 보기">
+            <a class="visitor-chip" href="stats.html" style="padding:0.62rem 0.95rem;background:rgba(16,21,30,0.74);border-color:rgba(226,232,240,0.2);color:#cbd5e1;" aria-label="오늘 방문자 기록 보기">
               <span class="visitor-dot" aria-hidden="true"></span>
               <span class="visitor-label" style="color:#94a3b8;">TODAY</span>
               <strong id="hero-vc-today" class="visitor-num" style="color:#f8fafc;">—</strong>
@@ -70,91 +79,338 @@
           </div>
         </div>
 
-        <div class="metrics-strip" aria-label="Verified platform telemetry">
+        <div class="metrics-strip" aria-label="Core server promises">
           <div class="metric-item">
-            <span class="metric-value">15개</span>
-            <span class="metric-label"><span class="lang-ko">서로 분리된 기능 모듈</span><span class="lang-en">Independent Modules</span></span>
+            <span class="metric-value"><span class="lang-ko">모드 설치 0개</span><span class="lang-en">Zero Client Mods</span></span>
+            <span class="metric-label"><span class="lang-ko">일반 바닐라 마인크래프트로 바로 접속</span><span class="lang-en">Join straight from vanilla Minecraft</span></span>
           </div>
           <div class="metric-item">
-            <span class="metric-value">58 + 58</span>
-            <span class="metric-label"><span class="lang-ko">DB 변경 + 복구 파일</span><span class="lang-en">Reversible DB Scripts</span></span>
+            <span class="metric-value"><span class="lang-ko">Pay-to-Win 0%</span><span class="lang-en">Strictly No P2W</span></span>
+            <span class="metric-label"><span class="lang-ko">현금 결제로 강해지는 요소 없음</span><span class="lang-en">Fair progression without paid power</span></span>
           </div>
           <div class="metric-item">
-            <span class="metric-value">75 / 75</span>
-            <span class="metric-label"><span class="lang-ko">통과한 안전 약속</span><span class="lang-en">Safety Rules Passed</span></span>
+            <span class="metric-value"><span class="lang-ko">전역 후 CBT 예정</span><span class="lang-en">Post-Discharge CBT</span></span>
+            <span class="metric-label"><span class="lang-ko">1단계 30~50명 테스트 후 시즌 1 오픈</span><span class="lang-en">30–50 player closed beta, then Season 1</span></span>
           </div>
           <div class="metric-item">
             <span class="metric-value">544 + 32</span>
-            <span class="metric-label"><span class="lang-ko">자동 + 실제 서버 검사</span><span class="lang-en">Unit + Live Server Tests</span></span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-value">0건</span>
-            <span class="metric-label"><span class="lang-ko">충돌 위험 코드(@Redirect)</span><span class="lang-en">Risky Overrides</span></span>
+            <span class="metric-label"><span class="lang-ko">동시성·실제 서버 자동 검사 통과</span><span class="lang-en">Automated DB &amp; live server tests passed</span></span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6-Repo Ecosystem -->
-    <section class="section" id="ecosystem">
+    <!-- 2. Gameplay Showcase ("게임에 접속하면 무엇을 하게 되나요?") -->
+    <section class="section" id="gameplay">
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-eyebrow">ECOSYSTEM</p>
+            <p class="section-eyebrow">GAMEPLAY PREVIEW</p>
             <h2 class="section-title">
-              <span class="lang-ko">함께 돌아가는 6개의 저장소</span>
-              <span class="lang-en">Six Repositories Working Together</span>
+              <span class="lang-ko">게임에 접속하면 무엇을 하게 되나요?</span>
+              <span class="lang-en">What Do You Actually Do In-Game?</span>
             </h2>
             <p class="section-subtitle">
               <span class="lang-ko">
-                한 곳에 다 몰아넣지 않고 메인 서버, AI 건축 도구, 버그 검사기, 운영 조수, 기획 본부, 개발 키트를 각자 따로 나눴습니다. 실제 개발 저장소는 출시 준비 중이라 비공개로 두고, 공개할 수 있는 설명과 기록만 이곳에 쉽게 정리했습니다.
+                일반 생존 마인크래프트 위에 우주 모선 경제, 조립형 외골격 슈트, 플라즈마 방어막, 탄도 전투를 얹었습니다. 아래 이미지는 복셀 콘셉트 아트워크이며, 실제 인게임 스크린샷은 전역 후 CBT 시점에 공개됩니다.
               </span>
               <span class="lang-en">
-                Rather than piling everything into one project, the server, AI builder, bug tester, read-only ops helper, planning HQ, and dev kit each live in their own clean home. Core repos stay private during pre-launch while public guides and stories live here.
+                Suit turns vanilla Minecraft into an orbital sci-fi frontier with player-run trading, modular exosuits, plasma-shielded bases, and ballistic combat. Visuals below are voxel concept art; live in-game screenshots will publish with CBT after military discharge.
+              </span>
+            </p>
+          </div>
+          <a href="docs/index.html#player-start" style="font-family:var(--font-mono);font-size:0.84rem;">
+            <span class="lang-ko">플레이어 가이드 보기 →</span>
+            <span class="lang-en">Read Player Guide →</span>
+          </a>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="showcase-card">
+            <div class="showcase-media">
+              <img src="assets/img/gameplay-mothership.jpg" alt="우주 모선 허브와 의회 아트리움 복셀 콘셉트 아트" loading="lazy">
+              <span class="concept-tag"><span class="lang-ko">CONCEPT ART · 실기 화면 CBT 공개</span><span class="lang-en">CONCEPT ART · LIVE SHOTS AT CBT</span></span>
+            </div>
+            <div class="showcase-body">
+              <h3>
+                <span class="lang-ko">우주 모선 · 거래소 · 1인 1표 의회</span>
+                <span class="lang-en">Mothership Hub, Bazaar &amp; Council</span>
+              </h3>
+              <p class="lang-ko">
+                모두의 거점인 우주 모선에서 초보자 보급을 받고, 호가창 거래소(바자)와 커스텀 장비 경매장을 이용합니다. 플레이어들이 1인 1표로 모선 정책과 세율에 투표할 수 있습니다.
+              </p>
+              <p class="lang-en">
+                Start aboard the central Mothership with starter supplies, trade resources on an orderbook Bazaar or custom-gear Auction House, and vote 1-player-1-vote on Mothership laws.
+              </p>
+              <div class="cmd-strip">
+                <code>/hub</code>
+                <code>/bazaar</code>
+                <code>/ah</code>
+                <code>/hub council</code>
+              </div>
+            </div>
+          </article>
+
+          <article class="showcase-card">
+            <div class="showcase-media">
+              <img src="assets/img/gameplay-exosuit.jpg" alt="외골격 슈트 무기고 작업대 복셀 콘셉트 아트" loading="lazy">
+              <span class="concept-tag"><span class="lang-ko">CONCEPT ART · 실기 화면 CBT 공개</span><span class="lang-en">CONCEPT ART · LIVE SHOTS AT CBT</span></span>
+            </div>
+            <div class="showcase-body">
+              <h3>
+                <span class="lang-ko">나만의 외골격 슈트 &amp; 영구 무기고</span>
+                <span class="lang-en">Custom Exosuits &amp; Persistent Armory</span>
+              </h3>
+              <p class="lang-ko">
+                작업대(무기고)에서 코어와 부품, 소프트웨어를 조합해 나만의 슈트를 만듭니다. 작업 도중 창을 닫아도 부품이 안전하게 보관되며, 완성한 세팅은 설계도 코드로 친구와 공유할 수 있습니다.
+              </p>
+              <p class="lang-en">
+                Build your own exosuit at persistent Armory workbenches—closing the UI never drops your parts. Fly, toggle an 8-slot combat hotbar, and share loadouts via blueprint codes.
+              </p>
+              <div class="cmd-strip">
+                <code>/suit</code>
+                <code>/hub showroom</code>
+                <code>/claim</code>
+              </div>
+            </div>
+          </article>
+
+          <article class="showcase-card">
+            <div class="showcase-media">
+              <img src="assets/img/gameplay-shield.jpg" alt="플라즈마 방어막으로 보호되는 개척 행성 길드 기지 복셀 콘셉트 아트" loading="lazy">
+              <span class="concept-tag"><span class="lang-ko">CONCEPT ART · 실기 화면 CBT 공개</span><span class="lang-en">CONCEPT ART · LIVE SHOTS AT CBT</span></span>
+            </div>
+            <div class="showcase-body">
+              <h3>
+                <span class="lang-ko">플라즈마 방어막 · 길드 기지 · SF 탄도전</span>
+                <span class="lang-en">Plasma Shields, Guild Bases &amp; Ballistics</span>
+              </h3>
+              <p class="lang-ko">
+                개척 행성과 화산 행성(천장 개방 네더)에 기지를 세우고 3D 플라즈마 방어막으로 보호합니다. 장갑 각도에 따라 총알이 튕기거나 관통하는 탄도 전투와 48시간 방어막 타이머로 공정한 공방을 보장합니다.
+              </p>
+              <p class="lang-en">
+                Claim frontier or volcanic-planet bases inside 3D plasma shields with 48h vulnerability timers, and fight with server-calculated sloped armor ricochets, reactive armor, and lag compensation.
+              </p>
+              <div class="cmd-strip">
+                <code>/zone</code>
+                <code>/guild</code>
+                <code>/ship duel</code>
+                <code>/planet</code>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- First 15 Minutes Loop -->
+        <div class="loop-strip" aria-label="First 15 minutes gameplay flow">
+          <div class="loop-step">
+            <span class="loop-num">01 · ARRIVE</span>
+            <strong><span class="lang-ko">모선 도착 &amp; 보급 받기</span><span class="lang-en">Land &amp; Claim Starter Kit</span></strong>
+            <p><span class="lang-ko"><code>/hub supply</code>로 기본 보급과 초기 코어를 받고 안내 NPC 퀘스트를 시작합니다.</span><span class="lang-en">Grab starter supplies via <code>/hub supply</code> and meet onboarding NPCs.</span></p>
+          </div>
+          <div class="loop-step">
+            <span class="loop-num">02 · ASSEMBLE</span>
+            <strong><span class="lang-ko">첫 외골격 슈트 조립</span><span class="lang-en">Build Your First Suit</span></strong>
+            <p><span class="lang-ko">무기고 작업대에서 부품을 끼우고 전시장(<code>/hub showroom</code>)에서 다른 세팅도 구경합니다.</span><span class="lang-en">Configure parts at an Armory station and browse builds at <code>/hub showroom</code>.</span></p>
+          </div>
+          <div class="loop-step">
+            <span class="loop-num">03 · TRADE</span>
+            <strong><span class="lang-ko">자원 채집 &amp; 바자 거래</span><span class="lang-en">Mine, Quest &amp; Trade</span></strong>
+            <p><span class="lang-ko"><code>/bazaar</code>에 지정가 주문을 걸거나 <code>/quest</code> 계약으로 안전하게 자금을 모읍니다.</span><span class="lang-en">Place limit orders on <code>/bazaar</code> or complete pre-escrowed <code>/quest</code> contracts.</span></p>
+          </div>
+          <div class="loop-step">
+            <span class="loop-num">04 · DEFEND</span>
+            <strong><span class="lang-ko">길드 기지 &amp; 방어막 확장</span><span class="lang-en">Claim &amp; Shield a Base</span></strong>
+            <p><span class="lang-ko"><code>/guild</code>로 동료와 모여 <code>/zone</code> 보호구역과 플라즈마 방어막을 세우고 연구를 해금합니다.</span><span class="lang-en">Form a <code>/guild</code>, shield your outpost with <code>/zone</code>, and unlock server research.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. How to Join & Current Status -->
+    <section class="section" id="join">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">HOW TO JOIN &amp; STATUS</p>
+            <h2 class="section-title">
+              <span class="lang-ko">어떻게 참여하나요? · 현재 어디까지 왔나요?</span>
+              <span class="lang-en">How to Join &amp; Current Launch Status</span>
+            </h2>
+            <p class="section-subtitle">
+              <span class="lang-ko">
+                현재 개발자가 전역 전(군 복무 중)이라 실서버는 아직 열려 있지 않습니다. 지금 무엇이 완성됐고, 언제·어떻게 참여할 수 있는지 투명하게 안내합니다.
+              </span>
+              <span class="lang-en">
+                The live server is not open yet while the developer completes military service. Here is our exact progress and how Closed Beta participation will open right after discharge.
               </span>
             </p>
           </div>
         </div>
-        <div id="ecosystem-grid" class="repo-grid"></div>
+
+        <div class="join-grid">
+          <div class="join-card">
+            <h3>
+              <span class="lang-ko">접속 · 참여 안내</span>
+              <span class="lang-en">Connection &amp; Requirements</span>
+            </h3>
+            <ul class="join-list">
+              <li>
+                <span class="jl-key"><span class="lang-ko">현재 상태</span><span class="lang-en">Status</span></span>
+                <span class="jl-val"><strong><span class="lang-ko">오픈 준비 중 (Pre-Launch)</span><span class="lang-en">Pre-Launch (In Final Prep)</span></strong> — <span class="lang-ko">전역 후 1단계 소규모 CBT부터 시작</span><span class="lang-en">Closed Beta opens after discharge</span></span>
+              </li>
+              <li>
+                <span class="jl-key"><span class="lang-ko">필요 버전</span><span class="lang-en">Edition</span></span>
+                <span class="jl-val"><strong>Minecraft Java Edition</strong> — <span class="lang-ko">현재 <code>26.3</code> 기준 개발 완료, CBT 전 최신 안정 버전(<code>27.x</code>) 일괄 업데이트 예정</span><span class="lang-en">Built on <code>26.3</code>, planned single-pass port to latest stable <code>27.x</code> before CBT</span></span>
+              </li>
+              <li>
+                <span class="jl-key"><span class="lang-ko">필수 모드</span><span class="lang-en">Client Mods</span></span>
+                <span class="jl-val"><strong><span class="lang-ko">설치 불필요 (0개)</span><span class="lang-en">None Required (0)</span></strong> — <span class="lang-ko">서버 리소스팩 수락만으로 모든 UI와 장비 사용</span><span class="lang-en">Accept the server resource pack and play</span></span>
+              </li>
+              <li>
+                <span class="jl-key"><span class="lang-ko">과금 정책</span><span class="lang-en">Fair Play</span></span>
+                <span class="jl-val"><strong><span class="lang-ko">Pay-to-Win 완전 배제</span><span class="lang-en">Zero Pay-to-Win</span></strong> — <span class="lang-ko">전투력·경제 이점을 파는 후원 없음</span><span class="lang-en">No paid power or economy advantages</span></span>
+              </li>
+              <li>
+                <span class="jl-key"><span class="lang-ko">소식 받기</span><span class="lang-en">Updates</span></span>
+                <span class="jl-val">
+                  <span class="lang-ko">CBT 테스터 모집과 공식 디스코드 초대 링크는 오픈 시 이 페이지와 <a href="posts/index.html">개발 일지</a>에 가장 먼저 공개됩니다.</span>
+                  <span class="lang-en">CBT recruitment and official Discord invites will be posted here and in our <a href="posts/index.html">Devlog</a> first.</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="join-card">
+            <h3>
+              <span class="lang-ko">단계별 오픈 로드맵</span>
+              <span class="lang-en">Phased Launch Roadmap</span>
+            </h3>
+            <div class="roadmap-steps">
+              <div class="rm-item rm-done">
+                <span class="rm-stage"><span class="lang-ko">완료</span><span class="lang-en">DONE</span></span>
+                <div>
+                  <strong><span class="lang-ko">핵심 서버 15모듈 &amp; 안전 검증 완결</span><span class="lang-en">15-Module Server &amp; Safety Verification</span></strong>
+                  <p><span class="lang-ko">거래소·슈트·방어막·전투·의회·운영 제어판 구현, 544개 자동 테스트 + 32개 실제 서버 테스트 통과.</span><span class="lang-en">Economy, suits, shields, ballistics, council, and ops complete—544 DB/unit tests + 32 live GameTests passing.</span></p>
+                </div>
+              </div>
+              <div class="rm-item rm-current">
+                <span class="rm-stage"><span class="lang-ko">1단계</span><span class="lang-en">STAGE 1</span></span>
+                <div>
+                  <strong><span class="lang-ko">전역 후 소규모 CBT (30~50명)</span><span class="lang-en">Closed Beta Test (30–50 Players)</span></strong>
+                  <p><span class="lang-ko">최신 마인크래프트 버전 포팅, 3D 리소스팩·모선 맵·실기 스크린샷 공개 및 전투 손맛·초기 시세 검증.</span><span class="lang-en">Port to latest MC, publish 3D resource pack, hub map &amp; real screenshots, tune combat feel and market balance.</span></p>
+                </div>
+              </div>
+              <div class="rm-item">
+                <span class="rm-stage"><span class="lang-ko">2단계</span><span class="lang-en">STAGE 2</span></span>
+                <div>
+                  <strong><span class="lang-ko">정식 시즌 1 — 길드 전쟁 &amp; 산업</span><span class="lang-en">Season 1 — Guild Warfare &amp; Industry</span></strong>
+                  <p><span class="lang-ko">신규 유저 출발선(오리진), 공장·산업 모듈, 본격적인 길드 방어막 공방 및 모선 자치 의회 가동.</span><span class="lang-en">Player origins, industrial production modules, full guild shield warfare, and player-led Mothership council.</span></p>
+                </div>
+              </div>
+              <div class="rm-item">
+                <span class="rm-stage"><span class="lang-ko">3단계</span><span class="lang-en">STAGE 3</span></span>
+                <div>
+                  <strong><span class="lang-ko">확장팩 — 행성 치안 · 로봇 · 스케일아웃</span><span class="lang-en">Expansion — Orbital Security &amp; Scale-Out</span></strong>
+                  <p><span class="lang-ko">행성 보안 등급·현상수배 실가동, 로봇·건축 확장 모듈, 동시 접속 확장을 순차 적용합니다.</span><span class="lang-en">Activate planetary security &amp; cataclysms, robotics/construction expansions, and multi-server scaling.</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Interactive 15-Module DAG -->
+    <!-- 4. Engineering: TRUE Visual Interactive DAG + 6-Repo Ecosystem -->
     <section class="section" id="architecture">
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-eyebrow">MODULE EXPLORER</p>
+            <p class="section-eyebrow">ENGINEERING · VISUAL DEPENDENCY GRAPH</p>
             <h2 class="section-title">
-              <span class="lang-ko">Suit 15개 기능 직접 눌러보기</span>
-              <span class="lang-en">Explore All 15 Server Modules</span>
+              <span class="lang-ko">어떻게 만들었나요? — 15개 모듈 의존 관계도 (DAG)</span>
+              <span class="lang-en">Under the Hood — Interactive 15-Module DAG</span>
             </h2>
             <p class="section-subtitle">
               <span class="lang-ko">
-                궁금한 기능을 클릭해 보세요. 어떤 일을 하는지, 어떤 명령어를 쓰는지, 문제가 생겼을 때 서버가 어떻게 반응하는지 바로 볼 수 있습니다.
+                하나의 거대한 파일 대신 15개 독립 모듈로 나누고, 모든 거래를 PostgreSQL 데이터베이스에 안전하게 기록합니다. 그래프에서 원하는 모듈에 마우스를 올리거나 클릭하면 <strong>필요한 모듈(파랑)</strong>과 <strong>영향 받는 모듈(주황)</strong>이 화살표로 바로 연결됩니다.
               </span>
               <span class="lang-en">
-                Click any module below to see what it does in plain language, what commands players use, and how it behaves on a live server.
+                Instead of one tangled monolith, Suit runs as 15 isolated Fabric JARs over PostgreSQL. Hover or click any node to trace its <strong>upstream dependencies (blue)</strong> and <strong>downstream dependents (amber)</strong> live.
               </span>
             </p>
           </div>
         </div>
 
-        <div class="dag-controls" role="tablist" aria-label="Filter modules by tier">
-          <button type="button" class="filter-tab active" data-dag-tier="All"><span class="lang-ko">전체 (15)</span><span class="lang-en">All (15)</span></button>
-          <button type="button" class="filter-tab" data-dag-tier="Core"><span class="lang-ko">핵심 바닥 (1)</span><span class="lang-en">Core (1)</span></button>
-          <button type="button" class="filter-tab" data-dag-tier="Service"><span class="lang-ko">주요 서비스 (11)</span><span class="lang-en">Service (11)</span></button>
-          <button type="button" class="filter-tab" data-dag-tier="Feature"><span class="lang-ko">확장 콘텐츠 (3)</span><span class="lang-en">Feature (3)</span></button>
+        <div class="dag-toolbar">
+          <div class="dag-controls" role="tablist" aria-label="Filter modules by tier">
+            <button type="button" role="tab" aria-selected="true" class="filter-tab active" data-dag-tier="All"><span class="lang-ko">전체 (15)</span><span class="lang-en">All (15)</span></button>
+            <button type="button" role="tab" aria-selected="false" class="filter-tab" data-dag-tier="Core"><span class="lang-ko">핵심 바닥 (1)</span><span class="lang-en">Core (1)</span></button>
+            <button type="button" role="tab" aria-selected="false" class="filter-tab" data-dag-tier="Service"><span class="lang-ko">주요 서비스 (11)</span><span class="lang-en">Service (11)</span></button>
+            <button type="button" role="tab" aria-selected="false" class="filter-tab" data-dag-tier="Feature"><span class="lang-ko">확장 콘텐츠 (3)</span><span class="lang-en">Feature (3)</span></button>
+          </div>
+          <div class="dag-legend" aria-label="Graph legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--text-primary);"></span><span class="lang-ko">선택됨</span><span class="lang-en">Selected</span></span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-primary);"></span><span class="lang-ko">필요한 모듈</span><span class="lang-en">Depends On</span></span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-secondary);"></span><span class="lang-ko">영향 받는 모듈</span><span class="lang-en">Used By</span></span>
+          </div>
         </div>
 
-        <div class="dag-layout">
-          <div id="module-grid" class="module-grid"></div>
-          <aside id="module-inspector" class="module-inspector" aria-live="polite"></aside>
+        <div class="dag-stage-wrap">
+          <div id="dag-canvas" class="dag-canvas">
+            <!-- Static fallback for non-JS crawlers & browsers -->
+            <noscript>
+              <p style="color:var(--text-secondary);grid-column:1/-1;">
+                suit-core → suit-economy, suit-storage, suit-news-quest, suit-ops, suit-discord, suit-social → suit-zone → suit-combat → suit-exosuit / suit-vessel-core → suit-mothership → suit-research → suit-planets, suit-guild-ships.
+              </p>
+            </noscript>
+          </div>
+        </div>
+
+        <aside id="module-inspector" class="module-inspector" aria-live="polite">
+          <div class="inspector-grid">
+            <div>
+              <div class="inspector-header">
+                <h3 class="inspector-title">:suit-exosuit</h3>
+                <span class="badge badge-tier">Feature</span>
+              </div>
+              <p class="inspector-summary">
+                <span class="lang-ko">플레이어가 직접 입는 외골격 슈트입니다. 영구 작업대(무기고)에서 부품과 기능을 조합하고, 설계도로 공유하고, 비행·전투 핫바·암호키를 씁니다.</span>
+                <span class="lang-en">Custom wearable exosuits: assemble loadouts at persistent Armory workbenches, share blueprints, fly, use combat hotbars, and secure drops with cipher keys.</span>
+              </p>
+            </div>
+            <dl class="inspector-kv">
+              <dt><span class="lang-ko">명령어</span><span class="lang-en">Commands</span></dt>
+              <dd>/suit, /ops suit</dd>
+            </dl>
+          </div>
+        </aside>
+
+        <!-- 6-Repo Companion Tooling (cleanly tucked under Engineering) -->
+        <div style="margin-top:3.25rem;" id="ecosystem">
+          <div class="section-header" style="margin-bottom:1.5rem;">
+            <div>
+              <p class="section-eyebrow">COMPANION REPOSITORIES</p>
+              <h3 class="section-title" style="font-size:1.45rem;">
+                <span class="lang-ko">개발·검증·운영을 돕는 6개 저장소</span>
+                <span class="lang-en">Six Repositories Behind the Project</span>
+              </h3>
+            </div>
+            <a href="docs/index.html#ops-repos" style="font-family:var(--font-mono);font-size:0.82rem;">
+              <span class="lang-ko">도구 위키 보기 →</span>
+              <span class="lang-en">Read Tools Wiki →</span>
+            </a>
+          </div>
+          <div id="ecosystem-grid" class="repo-grid">
+            <article class="repo-card"><div class="repo-card-top"><span class="repo-name">prdSuit / suit</span><span class="badge badge-private">Private</span></div><p class="repo-desc">15개 독립 모듈 기반 우주 SF 마인크래프트 26.3 메인 서버</p></article>
+            <article class="repo-card"><div class="repo-card-top"><span class="repo-name">prdSuit / suit-architect</span><span class="badge badge-private">Private</span></div><p class="repo-desc">반투명 3D 미리보기와 AI 음성으로 기지를 짓는 건축 도구</p></article>
+            <article class="repo-card"><div class="repo-card-top"><span class="repo-name">prdSuit / suit-debugger</span><span class="badge badge-private">Private</span></div><p class="repo-desc">클라이언트만으로 24가지 연타·지연 버그를 검증하는 검사기</p></article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Latest Posts -->
+    <!-- 5. Latest Devlog Posts (Newest-First) -->
     <section class="section" id="latest-posts">
       <div class="container">
         <div class="section-header">
@@ -165,8 +421,8 @@
               <span class="lang-en">Latest Devlog Posts</span>
             </h2>
             <p class="section-subtitle">
-              <span class="lang-ko">만들면서 겪은 고민과 해결 방법을 누구나 읽기 쉽게 풀어 적었습니다.</span>
-              <span class="lang-en">Short, plain-language stories about the design choices and problems we solved along the way.</span>
+              <span class="lang-ko">실제 플레이 흐름부터 설계하며 포기한 선택, 안정성 검증까지 날짜순으로 정리했습니다.</span>
+              <span class="lang-en">Sorted newest-first: player experience walkthroughs, trade-offs we chose, and engineering lessons.</span>
             </p>
           </div>
           <a href="posts/index.html" style="font-family:var(--font-mono);font-size:0.84rem;">
@@ -174,7 +430,19 @@
             <span class="lang-en">View all posts →</span>
           </a>
         </div>
-        <div id="posts-grid" class="posts-grid" data-posts-mode="home"></div>
+        <div id="posts-grid" class="posts-grid" data-posts-mode="home">
+          <!-- Static fallback cards for crawlers & JS-off browsers -->
+          <a class="post-card" href="posts/first-15-minutes-gameplay.html">
+            <div class="post-meta"><time datetime="2026-12-30">2026-12-30</time><span>약 5분</span></div>
+            <h3 class="post-title">모드 없이 즐기는 첫 15분: 모선 보급부터 나만의 외골격 슈트 조립까지</h3>
+            <p class="post-excerpt">일반 마인크래프트로 처음 접속해 보급, 무기고, 바자 거래소, 플라즈마 방어막까지 겪게 될 실제 플레이 흐름을 소개합니다.</p>
+          </a>
+          <a class="post-card" href="posts/suit-architect-voice-mcp-builder.html">
+            <div class="post-meta"><time datetime="2026-12-29">2026-12-29</time><span>약 4분</span></div>
+            <h3 class="post-title">Suit Architect: 말로 설명하고 눈으로 미리 보며 우주 기지 짓기</h3>
+            <p class="post-excerpt">거대한 우주 기지를 혼자서도 빠르게 짓기 위한 반투명 3D 미리보기와 AI 음성 워크스페이스 이야기.</p>
+          </a>
+        </div>
       </div>
     </section>
   </main>
@@ -185,6 +453,7 @@
       <div class="footer-links">
         <a href="posts/index.html">Posts</a>
         <a href="docs/index.html">Docs</a>
+        <a href="stats.html">Stats</a>
         <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>

@@ -4,7 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>개발 일지 — prdSuit</title>
-  <meta name="description" content="Suit 우주 SF 마인크래프트 서버를 만들며 겪은 고민과 해결 과정을 쉽게 풀어 쓴 개발 일지입니다.">
+  <meta name="description" content="Suit 우주 SF 마인크래프트 서버의 플레이 흐름, 설계 고민, 문제 해결 과정을 최신순으로 쉽게 풀어 쓴 개발 일지입니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="prdSuit">
+  <meta property="og:title" content="개발 일지 — prdSuit">
+  <meta property="og:description" content="실제 플레이 흐름부터 설계 트레이드오프, 안정성 검증까지 날짜순으로 읽는 Suit 개발 일지.">
+  <meta property="og:image" content="https://peurandel.github.io/assets/img/gameplay-exosuit.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,11 +22,11 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="../index.html">
-        <img src="../assets/img/favicon.svg" alt="Suit emblem">
+        <img src="../assets/img/favicon.svg" alt="prdSuit emblem">
         <span>prdSuit</span>
         <span class="brand-meta">Suit Project</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
         <a href="../index.html"><span class="lang-ko">소개</span><span class="lang-en">Overview</span></a>
         <a href="index.html" class="active"><span class="lang-ko">개발 일지</span><span class="lang-en">Posts</span></a>
         <a href="../docs/index.html"><span class="lang-ko">위키</span><span class="lang-en">Docs</span></a>
@@ -42,28 +48,51 @@
             <p class="section-eyebrow">DEVLOG</p>
             <h1 class="section-title">
               <span class="lang-ko">개발 일지</span>
-              <span class="lang-en">Engineering Devlog</span>
+              <span class="lang-en">Engineering &amp; Gameplay Devlog</span>
             </h1>
             <p class="section-subtitle">
-              <span class="lang-ko">어려운 용어 대신 "왜 이렇게 만들었는지"를 중심으로 가볍게 읽을 수 있게 적었습니다.</span>
-              <span class="lang-en">Easy-to-read notes focusing on why we built things the way we did—without heavy jargon.</span>
+              <span class="lang-ko">어려운 용어 대신 "플레이어가 무엇을 겪는지, 왜 그렇게 결정했는지"를 최신순으로 적었습니다.</span>
+              <span class="lang-en">Sorted newest-first—plain-language stories about player experience, trade-offs we chose, and how we built Suit.</span>
             </p>
           </div>
         </div>
 
         <div class="toolbar-row">
           <div class="dag-controls" style="margin-bottom:0;" role="tablist" aria-label="Filter posts by tag">
-            <button type="button" class="filter-tab active" data-post-tag="All">All</button>
-            <button type="button" class="filter-tab" data-post-tag="Architecture">Architecture</button>
-            <button type="button" class="filter-tab" data-post-tag="PostgreSQL">PostgreSQL</button>
-            <button type="button" class="filter-tab" data-post-tag="Minecraft 26.3">Minecraft 26.3</button>
-            <button type="button" class="filter-tab" data-post-tag="Verification">Verification</button>
-            <button type="button" class="filter-tab" data-post-tag="AI & MCP">AI &amp; MCP</button>
+            <button type="button" role="tab" aria-selected="true" class="filter-tab active" data-post-tag="All">전체</button>
+            <button type="button" role="tab" aria-selected="false" class="filter-tab" data-post-tag="Gameplay">게임 플레이</button>
+            <button type="button" role="tab" aria-selected="false" class="filter-tab" data-post-tag="Architecture">설계</button>
+            <button type="button" role="tab" aria-selected="false" class="filter-tab" data-post-tag="PostgreSQL">데이터베이스</button>
+            <button type="button" role="tab" aria-selected="false" class="filter-tab" data-post-tag="Minecraft 26.3">MC 26.3</button>
+            <button type="button" role="tab" aria-selected="false" class="filter-tab" data-post-tag="Verification">검증</button>
+            <button type="button" role="tab" aria-selected="false" class="filter-tab" data-post-tag="AI & MCP">AI · MCP</button>
           </div>
           <input id="post-search" class="search-input" type="search" placeholder="글 검색..." aria-label="Search posts">
         </div>
 
-        <div id="posts-grid" class="posts-grid" data-posts-mode="archive"></div>
+        <div id="posts-grid" class="posts-grid" data-posts-mode="archive">
+          <!-- Static fallback cards (newest-first) for crawlers & JS-off browsers -->
+          <a class="post-card" href="first-15-minutes-gameplay.html">
+            <div class="post-meta"><time datetime="2026-12-30">2026-12-30</time><span>약 5분</span></div>
+            <h3 class="post-title">모드 없이 즐기는 첫 15분: 모선 보급부터 나만의 외골격 슈트 조립까지</h3>
+            <p class="post-excerpt">일반 마인크래프트로 처음 접속해 보급, 무기고, 바자 거래소, 플라즈마 방어막까지 겪게 될 실제 플레이 흐름을 소개합니다.</p>
+          </a>
+          <a class="post-card" href="suit-architect-voice-mcp-builder.html">
+            <div class="post-meta"><time datetime="2026-12-29">2026-12-29</time><span>약 4분</span></div>
+            <h3 class="post-title">Suit Architect: 말로 설명하고 눈으로 미리 보며 우주 기지 짓기</h3>
+            <p class="post-excerpt">반투명 3D 미리보기, AI 음성 대화, 서버 보호 장치를 어떻게 묶었는지 쉽게 정리했습니다.</p>
+          </a>
+          <a class="post-card" href="modular-15-jar-architecture.html">
+            <div class="post-meta"><time datetime="2026-12-28">2026-12-28</time><span>약 5분</span></div>
+            <h3 class="post-title">왜 서버 하나를 15개 조각으로 나눴을까? — 안 무너지는 우주 SF 서버 만들기</h3>
+            <p class="post-excerpt">15개 독립 모듈로 나누고 돈과 아이템을 안전한 데이터베이스에 맡긴 이야기를 쉽게 풀어 봤습니다.</p>
+          </a>
+          <a class="post-card" href="mixin-governance-and-headless-gametest.html">
+            <div class="post-meta"><time datetime="2026-12-24">2026-12-24</time><span>약 4분</span></div>
+            <h3 class="post-title">마인크래프트 원본은 최소한만 건드리고, 7초 만에 진짜 서버로 검사하는 법</h3>
+            <p class="post-excerpt">화면 없는 실제 서버를 자동으로 띄워 32가지 핵심 상황을 7초 만에 확인하는 방법을 소개합니다.</p>
+          </a>
+        </div>
       </div>
     </section>
   </main>
@@ -74,6 +103,7 @@
       <div class="footer-links">
         <a href="../index.html">Home</a>
         <a href="../docs/index.html">Docs</a>
+        <a href="../stats.html">Stats</a>
         <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>

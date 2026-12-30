@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>모드 없이 즐기는 첫 15분: 모선 보급부터 외골격 슈트 조립까지 — prdSuit</title>
+  <meta name="description" content="일반 마인크래프트로 Suit에 처음 접속하면 어떤 경험을 하게 되는지, 보급·영구 무기고·바자 거래소·방어막과 우리가 일부러 포기한 설계까지 정리했습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="prdSuit">
+  <meta property="og:title" content="모드 없이 즐기는 첫 15분: 모선 보급부터 외골격 슈트 조립까지">
+  <meta property="og:description" content="초보자 보급, 영구 무기고 작업대, 바자 36칸 안전 구매, 플라즈마 방어막까지 실제 플레이 흐름 이야기.">
+  <meta property="og:image" content="https://peurandel.github.io/assets/img/gameplay-exosuit.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/favicon.svg" alt="prdSuit emblem">
+        <span>prdSuit</span>
+        <span class="brand-meta">Suit Project</span>
+      </a>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <a href="../index.html"><span class="lang-ko">소개</span><span class="lang-en">Overview</span></a>
+        <a href="index.html" class="active"><span class="lang-ko">개발 일지</span><span class="lang-en">Posts</span></a>
+        <a href="../docs/index.html"><span class="lang-ko">위키</span><span class="lang-en">Docs</span></a>
+        <a href="../stats.html"><span class="lang-ko">방문자</span><span class="lang-en">Stats</span></a>
+        <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-controls">
+        <button id="lang-toggle" class="control-btn" type="button">EN</button>
+        <button id="theme-toggle" class="control-btn" type="button">LIGHT</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article class="article-wrap">
+      <a class="article-back" href="index.html">← <span class="lang-ko">목록으로</span><span class="lang-en">Back to Posts</span></a>
+
+      <header class="article-header">
+        <div class="post-meta" style="justify-content:flex-start;gap:1rem;">
+          <time datetime="2026-12-30">2026-12-30</time>
+          <span><span class="lang-ko">약 5분</span><span class="lang-en">5 min read</span></span>
+          <span class="badge"><span class="lang-ko">게임 플레이</span><span class="lang-en">Gameplay</span></span>
+          <span class="badge">MC 26.3</span>
+        </div>
+        <h1>
+          <span class="lang-ko">모드 없이 즐기는 첫 15분: 모선 보급부터 나만의 외골격 슈트 조립까지</span>
+          <span class="lang-en">Your First 15 Minutes in Suit: From Mothership Supply to Your First Exosuit</span>
+        </h1>
+        <p style="color:var(--text-secondary);margin:0;font-size:1.02rem;">
+          <span class="lang-ko">기술 설명만으로는 상상하기 어려운 실제 게임 흐름과, 플레이어 편의를 위해 우리가 일부러 포기한 설계 3가지.</span>
+          <span class="lang-en">Walking through the actual player loop—and three tempting design ideas we intentionally gave up to make the game fairer.</span>
+        </p>
+      </header>
+
+      <div class="article-body">
+        <figure class="article-figure">
+          <img src="../assets/img/gameplay-exosuit.jpg" alt="외골격 슈트 무기고 작업대 콘셉트 아트">
+          <figcaption><span class="lang-ko">CONCEPT ART · 외골격 슈트 무기고 조립 콘셉트 (실제 인게임 화면은 전역 후 CBT에서 공개 예정)</span><span class="lang-en">CONCEPT ART · Exosuit Armory bay concept (live screenshots coming with post-discharge CBT)</span></figcaption>
+        </figure>
+
+        <h2>
+          <span class="lang-ko">1. 처음 3분: 모선 도착과 초보자 보급</span>
+          <span class="lang-en">1. Minutes 1–3: Landing on the Mothership</span>
+        </h2>
+        <p class="lang-ko">
+          별도 모드를 깔지 않고 일반 마인크래프트로 접속하면 모두가 모이는 <strong>우주 모선 허브</strong>에 도착합니다. 처음엔 뭘 해야 할지 막막하지 않도록 <code>/hub supply</code>에서 기초 보급품을 받고, 초기 코어 단말기에서 첫 슈트 코어를 수령한 뒤 안내 NPC 3명이 주는 짧은 입문 퀘스트(<code>/quest</code>)를 따라가게 됩니다.
+        </p>
+        <p class="lang-en">
+          When you log in with plain vanilla Minecraft, you arrive at the shared <strong>Mothership Hub</strong>. Rather than dropping you into a wall of text, <code>/hub supply</code> hands out starter gear, the starter terminal grants your first suit core, and three onboarding NPCs guide you through short introductory <code>/quest</code> contracts.
+        </p>
+
+        <h2>
+          <span class="lang-ko">2. 5~10분: 작업대(무기고)에서 내 슈트 조립하기</span>
+          <span class="lang-en">2. Minutes 5–10: Assembling Your Suit at the Armory</span>
+        </h2>
+        <p class="lang-ko">
+          기존 서버 커스텀 장비들은 대개 명령어로 뽑거나, 조합 창을 실수로 <code>ESC</code>로 닫는 순간 재료가 바닥에 쏟아지는 불편함이 있었습니다. Suit의 <strong>영구 무기고 작업대(<code>suit:armory_station</code>)</strong>는 다르게 만들었습니다.
+        </p>
+        <p class="lang-en">
+          Custom gear on many servers drops materials all over the floor if you hit <code>ESC</code> mid-edit. Suit's <strong>persistent Armory workbench</strong> works like a real workshop table:
+        </p>
+        <ul>
+          <li><span class="lang-ko"><strong>실수로 닫아도 안전:</strong> 작업 도중 <code>ESC</code>를 누르거나 연결이 끊겨도 끼워 두었던 부품이 작업대 안에 그대로 보관됩니다. 명시적으로 취소를 눌렀을 때만 돌려받습니다.</span><span class="lang-en"><strong>Safe if interrupted:</strong> Closing the UI or disconnecting keeps your parts safely seated inside the block until you explicitly cancel or commit.</span></li>
+          <li><span class="lang-ko"><strong>3화면 구성 + 설계도 공유:</strong> 하드웨어 부품, 소프트웨어(27칸), 개인 블루프린트(18칸)를 오가며 세팅하고, 완성된 조합은 <code>SLB1:</code> 코드나 종이로 친구에게 공유할 수 있습니다.</span><span class="lang-en"><strong>3-Screen Loadout &amp; Blueprints:</strong> Tune hardware, software modules, and personal blueprints, then share your build with friends via <code>SLB1:</code> codes.</span></li>
+          <li><span class="lang-ko"><strong>전투 중 빠른 전환:</strong> 슈트를 입은 채 <code>웅크리기 + F</code>를 누르면 인벤토리를 어지럽히지 않고 가상 전투 핫바(1~8번)로 바로 전환됩니다.</span><span class="lang-en"><strong>Clean Combat Hotbar:</strong> Press <code>Sneak + F</code> to switch into an 8-slot virtual combat hotbar without scrambling your main inventory.</span></li>
+        </ul>
+
+        <h2>
+          <span class="lang-ko">3. 10~15분: 바자 거래소에서 사고팔고 기지 세우기</span>
+          <span class="lang-en">3. Minutes 10–15: Bazaar Trading &amp; Protecting Your Base</span>
+        </h2>
+        <p class="lang-ko">
+          광물이나 부품이 모이면 <code>/bazaar</code>를 열어 시세를 보고 바로 팔거나, 원하는 가격에 주문을 걸어 둘 수 있습니다(오프라인일 때도 거래가 체결되고, 못 받은 물건은 <code>/claim</code> 정산함에 안전하게 모입니다). 하나뿐인 커스텀 슈트나 무기는 <code>/ah</code> 경매장에 올립니다.
+        </p>
+        <p class="lang-en">
+          Once you gather materials, open <code>/bazaar</code> to sell instantly or leave limit orders that keep filling even while you're offline (everything lands safely in your <code>/claim</code> inbox). Unique custom suits and weapons go on the <code>/ah</code> Auction House instead.
+        </p>
+        <p class="lang-ko">
+          동료가 생기면 <code>/guild</code>로 모여 행성에 기지를 짓고 <code>/zone</code>으로 3D 보호구역과 플라즈마 방어막을 세웁니다. 전쟁이 벌어져도 자고 일어났을 때 기지가 통째로 사라지지 않도록 48시간 방어막 타이머와 임대 만료 후 24시간 반출 유예 기간을 뒀습니다.
+        </p>
+        <p class="lang-en">
+          When you team up via <code>/guild</code>, claim a frontier base with <code>/zone</code> and raise a plasma shield. A 48-hour shield schedule and 24-hour withdrawal grace period prevent overnight offline wipes.
+        </p>
+
+        <h2>
+          <span class="lang-ko">4. 우리가 일부러 포기한 설계 3가지</span>
+          <span class="lang-en">4. Three Ideas We Intentionally Rejected</span>
+        </h2>
+        <div class="callout">
+          <p class="lang-ko" style="margin-bottom:0.6rem;"><strong>① 인벤토리가 모자랄 때 "알아서 일부만 구매하기" 포기</strong> — 즉시 구매 시 요청한 수량이 가방 36칸에 안 들어가면, 헷갈리게 일부만 결제하지 않고 DB를 건드리기 전에 깔끔하게 거절합니다.</p>
+          <p class="lang-ko" style="margin-bottom:0.6rem;"><strong>② 화려하지만 렉을 부르는 클라이언트 강제 모드 포기</strong> — 전용 모드를 강제하면 3D 연출은 쉽지만 친구를 초대하기가 너무 어려워집니다. 바닐라 접속 원칙을 끝까지 지키고, 대신 서버 리소스팩과 MC 26.3 기본 다이얼로그 창으로 완성도를 끌어올렸습니다.</p>
+          <p class="lang-ko" style="margin-bottom:0;"><strong>③ 오픈 첫날부터 완전 유저 자치·행성 현상수배 강제 포기</strong> — 처음부터 모든 규칙을 열어 두면 소수 고인물이 시장을 독점할 수 있습니다. 모선 운영은 <code>운영자 주도 → 검토 병행 → 의회 자치</code> 3단계로 열고, 행성 보안 시스템도 CBT 동안은 꺼둔 채 안전하게 검증한 뒤 켜도록 설계했습니다.</p>
+          <p class="lang-en" style="margin-bottom:0.6rem;"><strong>1) No silent partial instant-buys:</strong> If an instant buy won't fit in your 36 main slots, we reject cleanly before touching the database rather than charging for a confusing partial fill.</p>
+          <p class="lang-en" style="margin-bottom:0.6rem;"><strong>2) No mandatory client modpacks:</strong> Forcing a custom modpack makes visuals easier, but kills casual invites. Vanilla join stays sacred, paired with server resource packs and native MC 26.3 dialogs.</p>
+          <p class="lang-en" style="margin-bottom:0;"><strong>3) No day-one chaos:</strong> Mothership governance steps gradually from Operator → Supervised → Council, and orbital security stays off during CBT so early players aren't crushed before the economy settles.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 prdSuit</span>
+      <div class="footer-links">
+        <a href="index.html">Posts</a>
+        <a href="../docs/index.html">Docs</a>
+        <a href="../stats.html">Stats</a>
+        <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/visitor.js"></script>
+</body>
+</html>
