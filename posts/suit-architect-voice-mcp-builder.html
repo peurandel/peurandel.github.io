@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Suit Architect: Voice/Vision AI &amp; Local MCP 3D Builder — Suit Devlog</title>
-  <meta name="description" content="Designing Suit Architect: a zero-JiJ Minecraft 26.3 3D building workspace with Gemini Live barge-in voice/vision, loopback MCP bridge, and MSPT-safe server bridge.">
+  <title>Suit Architect: 말로 설명하고 미리 보며 우주 기지 짓기 — Suit 개발 일지</title>
+  <meta name="description" content="반투명 3D 미리보기와 AI 음성, 렉 방지 서버 도우미로 거대한 우주 기지를 빠르게 짓는 Suit Architect 이야기.">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,9 +21,9 @@
         <span class="brand-meta">peurandel.github.io</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="../index.html"><span class="lang-ko">개요</span><span class="lang-en">Overview</span></a>
-        <a href="index.html" class="active"><span class="lang-ko">포스트</span><span class="lang-en">Posts</span></a>
-        <a href="../docs/index.html"><span class="lang-ko">위키·독스</span><span class="lang-en">Docs</span></a>
+        <a href="../index.html"><span class="lang-ko">소개</span><span class="lang-en">Overview</span></a>
+        <a href="index.html" class="active"><span class="lang-ko">개발 일지</span><span class="lang-en">Posts</span></a>
+        <a href="../docs/index.html"><span class="lang-ko">위키</span><span class="lang-en">Docs</span></a>
         <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="nav-controls">
@@ -35,57 +35,57 @@
 
   <main>
     <article class="article-wrap">
-      <a class="article-back" href="index.html">← <span class="lang-ko">포스트 목록으로</span><span class="lang-en">Back to Posts</span></a>
+      <a class="article-back" href="index.html">← <span class="lang-ko">목록으로</span><span class="lang-en">Back to Posts</span></a>
 
       <header class="article-header">
         <div class="post-meta" style="justify-content:flex-start;gap:1rem;">
           <time datetime="2026-12-29">2026-12-29</time>
-          <span>6 min read</span>
+          <span>4 min read</span>
           <span class="badge">AI &amp; MCP</span>
           <span class="badge">Minecraft 26.3</span>
           <span class="badge">Architecture</span>
         </div>
         <h1>
-          <span class="lang-ko">Suit Architect: 실시간 보이스/비전 AI와 로컬 MCP로 구현한 3D 건축 워크스페이스</span>
-          <span class="lang-en">Suit Architect: Real-Time Voice/Vision AI &amp; Local MCP 3D Building Workspace</span>
+          <span class="lang-ko">Suit Architect: 말로 설명하고 눈으로 미리 보며 우주 기지 짓기</span>
+          <span class="lang-en">Suit Architect: Designing Sci-Fi Bases by Voice and Live Preview</span>
         </h1>
         <p style="color:var(--text-secondary);margin:0;font-size:1.02rem;">
-          <span class="lang-ko">Suit 모선과 행성 시설을 빠르게 설계하기 위해 만든 비 Jar-in-Jar 3모듈 3D 고스트 빌더, Gemini Live Barge-in, 127.0.0.1 MCP 브리지 아키텍처.</span>
-          <span class="lang-en">How we built a non-intrusive 3-module 3D ghost builder with Gemini Live barge-in voice/vision, a loopback MCP server, and MSPT-throttled server placement.</span>
+          <span class="lang-ko">거대한 모선 격납고를 혼자서도 편하게 설계하기 위해 만든 3D 건축 도구 이야기.</span>
+          <span class="lang-en">Building huge orbital hangars faster—with zero risk to the live world or vanilla players.</span>
         </p>
       </header>
 
       <div class="article-body">
         <h2>
-          <span class="lang-ko">1. 비침투(Zero-JiJ) 3모듈 설계</span>
-          <span class="lang-en">1. Zero-JiJ, Zero-Intrusion Three-Module Design</span>
+          <span class="lang-ko">1. 메인 서버는 전혀 건드리지 않고 따로 만들었습니다</span>
+          <span class="lang-en">1. Keep Build Tools Out of the Main Server</span>
         </h2>
         <p class="lang-ko">
-          대규모 우주 SF 모선 격납고나 행성 전초기지를 수작업으로만 짓기엔 한계가 큽니다. 하지만 건축 도구가 <code>peurandel/suit</code> 서버 본체에 의존성을 끼워 넣거나 일반 바닐라 플레이어 접속을 깨뜨려서는 안 됩니다. <code>suit-architect</code>는 <code>:protocol</code>(순수 JVM) · <code>:client</code> · <code>:server-bridge</code> 3모듈로 나뉘며, 배포 JAR 모두 <code>META-INF/jars</code>가 <strong>0건</strong>입니다.
+          우주 모선이나 행성 전초기지를 블록 하나씩 쌓기는 너무 오래 걸립니다. 하지만 건축 도구 때문에 메인 <code>Suit</code> 서버가 무거워지거나 일반 유저 접속이 막히면 안 됩니다. 그래서 <code>suit-architect</code>는 공용 엔진·클라이언트·선택형 서버 도우미 3개로 깔끔하게 분리했고, 안에 다른 JAR을 몰래 끼워 넣지 않았습니다.
         </p>
         <p class="lang-en">
-          Designing orbital mothership hangars and planetary outposts block-by-block doesn't scale—yet build tooling must never pollute the core <code>suit</code> server or break vanilla clients. <code>suit-architect</code> splits cleanly into <code>:protocol</code> (pure JVM), <code>:client</code>, and optional <code>:server-bridge</code>, shipping <strong>0 nested <code>META-INF/jars</code></strong>.
+          Hand-placing tens of thousands of blocks for a mothership doesn't scale—but build tools shouldn't bloat the main server or break vanilla clients. So <code>suit-architect</code> ships as clean standalone files with zero bundled nested JARs.
         </p>
 
         <h2>
-          <span class="lang-ko">2. 3D 고스트 레이어 + 멀티모달 보이스 Barge-in</span>
-          <span class="lang-en">2. 3D Ghost Layers + Real-Time Voice/Vision Barge-in</span>
+          <span class="lang-ko">2. 바로 놓지 않고 반투명 3D로 먼저 봅니다</span>
+          <span class="lang-en">2. Preview First, Commit Second</span>
         </h2>
         <p class="lang-ko">
-          블록을 월드에 바로 쓰지 않고 <code>ProceduralBuilderEngine</code>(15종 프리미티브)과 <code>BuildLayerStack</code> 위에서 3D 고스트 프리뷰를 먼저 렌더링합니다. <code>V</code>(Push-to-Talk) 또는 <code>B</code>(VAD)로 말하면 Gemini Live(16kHz/24kHz PCM + 1 FPS 뷰포트 JPEG)나 OpenAI Realtime, 혹은 방화벽 환경의 HTTP REST 폴백이 현재 시선을 보고 레이어를 즉시 수정하며, 말하는 순간 기존 AI 발화를 중단하는 Barge-in을 지원합니다.
+          AI에게 "앞에 둥근 격납고 입구 하나 만들어 줘"라고 말하면 실제 블록을 바로 부수고 놓는 대신 <strong>공중에 반투명한 미리보기</strong>만 띄웁니다. AI가 설명하는 도중에 <code>V</code>를 누르고 "조금 더 높여 줘"라고 말을 끊어도 바로 알아듣고 고쳐 줍니다. 마음에 들 때 <strong><code>K</code> 키</strong>를 눌러야 비로소 월드에 설치되고, 실수하면 <strong><code>U</code> 키</strong>로 30단계까지 되돌릴 수 있습니다.
         </p>
         <p class="lang-en">
-          Edits never mutate the world blindly. Instead, <code>ProceduralBuilderEngine</code> (15 primitives) and <code>BuildLayerStack</code> render live 3D ghost previews. Holding <code>V</code> (PTT) or toggling <code>B</code> (VAD) streams voice and 1 FPS viewport snapshots to Gemini Live, OpenAI Realtime, or an HTTP REST fallback—supporting instant barge-in so speaking immediately interrupts and redirects the build before you hit <code>K</code> to commit.
+          When you ask the voice AI to shape a hangar bay, it never overwrites the world directly. It updates a translucent 3D ghost preview right in front of you—and if you interrupt mid-sentence to make it taller, it adjusts right away. Only pressing <code>K</code> places real blocks, and <code>U</code> steps back up to 30 times.
         </p>
 
         <h2>
-          <span class="lang-ko">3. 127.0.0.1 베어러 토큰 로컬 MCP &amp; MSPT 적응형 서버 브리지</span>
-          <span class="lang-en">3. Loopback Bearer-Token MCP &amp; MSPT-Throttled Server Bridge</span>
+          <span class="lang-ko">3. 실수·보안·서버 렉을 한꺼번에 막는 장치</span>
+          <span class="lang-en">3. Safety for Players, Keys, and Servers</span>
         </h2>
         <ul>
-          <li><strong>Local MCP Bridge:</strong> Binds strictly to <code>127.0.0.1</code> with a CSPRNG session bearer token written to <code>0600</code> permissions, allowing external coding agents (like Antigravity) to compose blueprints, layers, and palettes directly inside the running client.</li>
-          <li><strong>Server Protection:</strong> <code>:server-bridge</code> negotiates via optional <code>CustomPacketPayload</code> (0 impact on vanilla players), throttles placement automatically when <code>MSPT &gt; 35ms</code>, enforces per-op block caps and 30-step server Undo, and rolls back uncommitted ops on disconnect or <code>F9</code> panic.</li>
-          <li><strong>Suit Soft Hooks:</strong> Integrates with Zanzibar permissions, <code>:suit-zone</code> boundaries, Polymer palettes, and <code>.nbt</code> / <code>.schem</code> / Suit BPO codecs purely via runtime soft hooks.</li>
+          <li><span class="lang-ko"><strong><code>F9</code> 긴급 정지:</strong> 음성, 도구, 배치 작업을 한 번에 멈추고 미완료 변경을 되돌립니다.</span><span class="lang-en"><strong><code>F9</code> Panic Stop:</strong> Mutes voice, disarms tools, cancels active placement, and rolls back instantly.</span></li>
+          <li><span class="lang-ko"><strong>내 PC 안에서만 열리는 AI 문(MCP):</strong> 외부 인터넷에서는 접속할 수 없게 <code>127.0.0.1</code>에만 열고 매번 새 비밀 토큰으로 잠급니다.</span><span class="lang-en"><strong>Loopback-Only MCP:</strong> External agents connect only on <code>127.0.0.1</code> with a fresh secret bearer token.</span></li>
+          <li><span class="lang-ko"><strong>서버가 바쁘면 알아서 감속:</strong> 멀티플레이 서버가 무거워지면(<code>MSPT &gt; 35ms</code>) 배치 속도를 자동으로 줄이고, 도중 접속이 끊기면 미완료 작업을 깔끔하게 취소합니다.</span><span class="lang-en"><strong>Automatic Lag Protection:</strong> Slows placement automatically when server tick time rises above 35ms, and cleans up unfinished jobs on disconnect.</span></li>
         </ul>
       </div>
     </article>
@@ -93,7 +93,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© 2026 peurandel · Suit Project Ecosystem</span>
+      <span>© 2026 peurandel · Suit Project</span>
       <div class="footer-links">
         <a href="index.html">Posts</a>
         <a href="../docs/index.html">Docs</a>

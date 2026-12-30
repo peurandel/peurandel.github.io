@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Suit Project Ecosystem — peurandel</title>
-  <meta name="description" content="Suit Project Ecosystem — Modular space sci-fi Minecraft 26.3 Fabric platform (15 independent JARs, PostgreSQL SSOT), engineering devlog, and architecture docs.">
+  <title>Suit — 우주 SF 마인크래프트 서버 프로젝트</title>
+  <meta name="description" content="별도 모드 없이 일반 마인크래프트로 접속하는 우주 SF 멀티플레이 서버 Suit 프로젝트의 소개, 개발 일지, 읽기 쉬운 위키입니다.">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,9 +21,9 @@
         <span class="brand-meta">peurandel.github.io</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="index.html" class="active"><span class="lang-ko">개요</span><span class="lang-en">Overview</span></a>
-        <a href="posts/index.html"><span class="lang-ko">포스트</span><span class="lang-en">Posts</span></a>
-        <a href="docs/index.html"><span class="lang-ko">위키·독스</span><span class="lang-en">Docs</span></a>
+        <a href="index.html" class="active"><span class="lang-ko">소개</span><span class="lang-en">Overview</span></a>
+        <a href="posts/index.html"><span class="lang-ko">개발 일지</span><span class="lang-en">Posts</span></a>
+        <a href="docs/index.html"><span class="lang-ko">위키</span><span class="lang-en">Docs</span></a>
         <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="nav-controls">
@@ -39,51 +39,51 @@
       <div class="hero-backdrop" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-content">
-          <p class="hero-kicker">MINECRAFT 26.3 · FABRIC · KOTLIN 2.4 · POSTGRESQL 16 SSOT</p>
+          <p class="hero-kicker">MINECRAFT 26.3 · VANILLA-FRIENDLY SCI&#8209;FI SERVER</p>
           <h1>
-            <span class="lang-ko">우주 SF 마인크래프트<br>모듈형 서버 플랫폼, Suit</span>
-            <span class="lang-en">Suit — Modular Space Sci&#8209;Fi<br>Minecraft Server Platform</span>
+            <span class="lang-ko">모드 없이 접속하는<br>우주 SF 마인크래프트, Suit</span>
+            <span class="lang-en">Suit — A Space Sci&#8209;Fi<br>Minecraft Server Without Mods</span>
           </h1>
           <p class="hero-lead">
             <span class="lang-ko">
-              바닐라 클라이언트 접근성을 지키면서 PostgreSQL 단일 진실 원천(SSOT)과 15개 독립 Fabric JAR 아키텍처 위에 경제·전투·외골격 슈트·플라즈마 방어막·모선 의회·AI 건축 및 자동 검증 생태계를 구축하고 있습니다.
+              일반 마인크래프트만 있으면 우주 모선에 모여 거래하고, 나만의 외골격 슈트를 조립하고, 플라즈마 방어막으로 기지를 지킬 수 있습니다. 돈과 아이템이 절대 복사되거나 사라지지 않도록 15개의 독립 모듈과 안전한 데이터베이스로 단단하게 만들고 있습니다.
             </span>
             <span class="lang-en">
-              Engineering a server-side space sci-fi Minecraft 26.3 platform with zero client-mod barriers: 15 independent Fabric JARs backed by a PostgreSQL SSOT, flanked by AI voice/MCP building, packet fault injection, and read-only ops auditing.
+              Join with ordinary Minecraft to trade aboard a mothership, build custom exosuits, and shield your guild base. Behind the scenes, 15 clean modules and a safe database protect every coin and item from dupes or loss.
             </span>
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="docs/index.html">
-              <span class="lang-ko">생태계 위키·독스 탐색</span>
-              <span class="lang-en">Explore Architecture Docs</span>
+              <span class="lang-ko">쉬운 위키 읽어보기</span>
+              <span class="lang-en">Read the Simple Wiki</span>
             </a>
             <a class="btn btn-secondary" href="posts/index.html">
-              <span class="lang-ko">엔지니어링 포스트 읽기</span>
-              <span class="lang-en">Read Engineering Posts</span>
+              <span class="lang-ko">개발 일지 보기</span>
+              <span class="lang-en">Read Devlog Posts</span>
             </a>
           </div>
         </div>
 
         <div class="metrics-strip" aria-label="Verified platform telemetry">
           <div class="metric-item">
-            <span class="metric-value">15 JARs</span>
-            <span class="metric-label">0 Split Packages</span>
+            <span class="metric-value">15개</span>
+            <span class="metric-label"><span class="lang-ko">서로 분리된 기능 모듈</span><span class="lang-en">Independent Modules</span></span>
           </div>
           <div class="metric-item">
             <span class="metric-value">58 + 58</span>
-            <span class="metric-label">Flyway Up / Rollback SQL</span>
+            <span class="metric-label"><span class="lang-ko">DB 변경 + 복구 파일</span><span class="lang-en">Reversible DB Scripts</span></span>
           </div>
           <div class="metric-item">
             <span class="metric-value">75 / 75</span>
-            <span class="metric-label">Verified INV-* Invariants</span>
+            <span class="metric-label"><span class="lang-ko">통과한 안전 약속</span><span class="lang-en">Safety Rules Passed</span></span>
           </div>
           <div class="metric-item">
             <span class="metric-value">544 + 32</span>
-            <span class="metric-label">JUnit + Headless GameTest</span>
+            <span class="metric-label"><span class="lang-ko">자동 + 실제 서버 검사</span><span class="lang-en">Unit + Live Server Tests</span></span>
           </div>
           <div class="metric-item">
-            <span class="metric-value">49 Mixins</span>
-            <span class="metric-label">0 @Redirect · 0 Reflection</span>
+            <span class="metric-value">0건</span>
+            <span class="metric-label"><span class="lang-ko">충돌 위험 코드(@Redirect)</span><span class="lang-en">Risky Overrides</span></span>
           </div>
         </div>
       </div>
@@ -94,17 +94,17 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-eyebrow">ECOSYSTEM MAP</p>
+            <p class="section-eyebrow">ECOSYSTEM</p>
             <h2 class="section-title">
-              <span class="lang-ko">6개 저장소로 분리된 Suit 엔지니어링 생태계</span>
-              <span class="lang-en">Six-Repository Engineering Ecosystem</span>
+              <span class="lang-ko">함께 돌아가는 6개의 저장소</span>
+              <span class="lang-en">Six Repositories Working Together</span>
             </h2>
             <p class="section-subtitle">
               <span class="lang-ko">
-                서버 코어·AI 3D 건축·CBT 패킷 검증·읽기 전용 운영 사이드카·비코드 기획 본부·에이전트 개발 키트를 명확한 경계로 분리해 운영합니다. 핵심 개발 저장소는 출시 준비 기간 동안 Private으로 유지하며, 공개 가능한 아키텍처와 개발 기록을 이곳에 정리합니다.
+                한 곳에 다 몰아넣지 않고 메인 서버, AI 건축 도구, 버그 검사기, 운영 조수, 기획 본부, 개발 키트를 각자 따로 나눴습니다. 실제 개발 저장소는 출시 준비 중이라 비공개로 두고, 공개할 수 있는 설명과 기록만 이곳에 쉽게 정리했습니다.
               </span>
               <span class="lang-en">
-                Server runtime, AI 3D building, CBT packet debugging, read-only ops sidecar, non-code governance HQ, and shared agent tooling live in clean repository boundaries. Core repositories remain private during pre-launch while public architecture docs and devlogs live here.
+                Rather than piling everything into one project, the server, AI builder, bug tester, read-only ops helper, planning HQ, and dev kit each live in their own clean home. Core repos stay private during pre-launch while public guides and stories live here.
               </span>
             </p>
           </div>
@@ -118,27 +118,27 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-eyebrow">MODULAR DAG EXPLORER</p>
+            <p class="section-eyebrow">MODULE EXPLORER</p>
             <h2 class="section-title">
-              <span class="lang-ko">Suit 3계층 15모듈 독립 JAR 탐색기</span>
-              <span class="lang-en">Interactive 15-Module JAR Architecture</span>
+              <span class="lang-ko">Suit 15개 기능 직접 눌러보기</span>
+              <span class="lang-en">Explore All 15 Server Modules</span>
             </h2>
             <p class="section-subtitle">
               <span class="lang-ko">
-                모듈을 선택하면 PROD fail-closed 정책, 독립 Flyway 마이그레이션 도메인, Mixin 수, 의존 관계 및 주요 인게임 명령어를 확인할 수 있습니다.
+                궁금한 기능을 클릭해 보세요. 어떤 일을 하는지, 어떤 명령어를 쓰는지, 문제가 생겼을 때 서버가 어떻게 반응하는지 바로 볼 수 있습니다.
               </span>
               <span class="lang-en">
-                Select any production module to inspect its PROD fail-closed boot policy, isolated Flyway schema history, Mixin surface, dependency edges, and command roots.
+                Click any module below to see what it does in plain language, what commands players use, and how it behaves on a live server.
               </span>
             </p>
           </div>
         </div>
 
         <div class="dag-controls" role="tablist" aria-label="Filter modules by tier">
-          <button type="button" class="filter-tab active" data-dag-tier="All">All (15)</button>
-          <button type="button" class="filter-tab" data-dag-tier="Core">Core (1)</button>
-          <button type="button" class="filter-tab" data-dag-tier="Service">Service (11)</button>
-          <button type="button" class="filter-tab" data-dag-tier="Feature">Feature (3)</button>
+          <button type="button" class="filter-tab active" data-dag-tier="All"><span class="lang-ko">전체 (15)</span><span class="lang-en">All (15)</span></button>
+          <button type="button" class="filter-tab" data-dag-tier="Core"><span class="lang-ko">핵심 바닥 (1)</span><span class="lang-en">Core (1)</span></button>
+          <button type="button" class="filter-tab" data-dag-tier="Service"><span class="lang-ko">주요 서비스 (11)</span><span class="lang-en">Service (11)</span></button>
+          <button type="button" class="filter-tab" data-dag-tier="Feature"><span class="lang-ko">확장 콘텐츠 (3)</span><span class="lang-en">Feature (3)</span></button>
         </div>
 
         <div class="dag-layout">
@@ -153,18 +153,18 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-eyebrow">ENGINEERING DEVLOG</p>
+            <p class="section-eyebrow">DEVLOG</p>
             <h2 class="section-title">
-              <span class="lang-ko">최근 엔지니어링 포스트</span>
-              <span class="lang-en">Latest Engineering Posts</span>
+              <span class="lang-ko">최근 개발 일지</span>
+              <span class="lang-en">Latest Devlog Posts</span>
             </h2>
             <p class="section-subtitle">
-              <span class="lang-ko">실제 테스트·감사와 아키텍처 결정(ADR)을 기반으로 기록한 기술 아티클입니다.</span>
-              <span class="lang-en">Technical write-ups grounded in verified Architecture Decision Records (ADRs), audits, and runtime tests.</span>
+              <span class="lang-ko">만들면서 겪은 고민과 해결 방법을 누구나 읽기 쉽게 풀어 적었습니다.</span>
+              <span class="lang-en">Short, plain-language stories about the design choices and problems we solved along the way.</span>
             </p>
           </div>
           <a href="posts/index.html" style="font-family:var(--font-mono);font-size:0.84rem;">
-            <span class="lang-ko">전체 포스트 보기 →</span>
+            <span class="lang-ko">전체 글 보기 →</span>
             <span class="lang-en">View all posts →</span>
           </a>
         </div>
@@ -175,7 +175,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© 2026 peurandel · Suit Project Ecosystem</span>
+      <span>© 2026 peurandel · Suit Project</span>
       <div class="footer-links">
         <a href="posts/index.html">Posts</a>
         <a href="docs/index.html">Docs</a>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Architecture Docs &amp; Wiki — Suit Project · peurandel</title>
-  <meta name="description" content="Public architecture wiki and technical documentation hub for the Suit 6-repository Minecraft 26.3 sci-fi platform ecosystem.">
+  <title>쉬운 위키 — Suit 프로젝트 · peurandel</title>
+  <meta name="description" content="Suit 6개 저장소와 15개 서버 모듈, 보조 도구를 누구나 쉽게 이해할 수 있도록 정리한 공개 위키입니다.">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,9 +21,9 @@
         <span class="brand-meta">peurandel.github.io</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="../index.html"><span class="lang-ko">개요</span><span class="lang-en">Overview</span></a>
-        <a href="../posts/index.html"><span class="lang-ko">포스트</span><span class="lang-en">Posts</span></a>
-        <a href="index.html" class="active"><span class="lang-ko">위키·독스</span><span class="lang-en">Docs</span></a>
+        <a href="../index.html"><span class="lang-ko">소개</span><span class="lang-en">Overview</span></a>
+        <a href="../posts/index.html"><span class="lang-ko">개발 일지</span><span class="lang-en">Posts</span></a>
+        <a href="index.html" class="active"><span class="lang-ko">위키</span><span class="lang-en">Docs</span></a>
         <a href="https://github.com/peurandel" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="nav-controls">
@@ -36,282 +36,228 @@
   <main>
     <div class="container docs-layout">
       <aside class="docs-sidebar" aria-label="Documentation navigation">
-        <input id="docs-search" class="search-input" type="search" placeholder="Filter wiki sections..." aria-label="Filter documentation">
+        <input id="docs-search" class="search-input" type="search" placeholder="위키 내용 찾기..." aria-label="Filter documentation">
 
         <div class="docs-nav-group">
-          <p class="docs-nav-label">Core Platform</p>
+          <p class="docs-nav-label"><span class="lang-ko">핵심 서버</span><span class="lang-en">Core Server</span></p>
           <ul class="docs-nav-list">
-            <li><a href="#ecosystem"><span class="lang-ko">생태계 경계 &amp; 철학</span><span class="lang-en">Ecosystem &amp; Principles</span></a></li>
-            <li><a href="#suit-platform"><span class="lang-ko">Suit 15모듈 아키텍처</span><span class="lang-en">Suit 15-Module DAG</span></a></li>
-            <li><a href="#data-invariants"><span class="lang-ko">PostgreSQL SSOT &amp; 불변조건</span><span class="lang-en">PostgreSQL SSOT &amp; Invariants</span></a></li>
-            <li><a href="#verification"><span class="lang-ko">검증 체계 &amp; Mixin 규약</span><span class="lang-en">Verification &amp; Mixin Hygiene</span></a></li>
+            <li><a href="#ecosystem"><span class="lang-ko">1. 프로젝트 약속 &amp; 6개 저장소</span><span class="lang-en">1. Principles &amp; 6 Repos</span></a></li>
+            <li><a href="#suit-platform"><span class="lang-ko">2. 왜 15개로 나눴나요?</span><span class="lang-en">2. Why 15 Modules?</span></a></li>
+            <li><a href="#data-invariants"><span class="lang-ko">3. 돈·아이템을 지키는 방법</span><span class="lang-en">3. Keeping Items Safe</span></a></li>
+            <li><a href="#verification"><span class="lang-ko">4. 자동 검사 파이프라인</span><span class="lang-en">4. Automated Checks</span></a></li>
           </ul>
         </div>
 
         <div class="docs-nav-group">
-          <p class="docs-nav-label">Tooling &amp; Operations</p>
+          <p class="docs-nav-label"><span class="lang-ko">함께 쓰는 도구</span><span class="lang-en">Companion Tools</span></p>
           <ul class="docs-nav-list">
-            <li><a href="#tooling-architect">suit-architect</a></li>
-            <li><a href="#tooling-debugger">suit-debugger</a></li>
-            <li><a href="#tooling-ops">ops-agents</a></li>
-            <li><a href="#tooling-kit">agy-dev-kit</a></li>
-            <li><a href="#public-archive"><span class="lang-ko">공개 아카이브</span><span class="lang-en">Public Archive</span></a></li>
+            <li><a href="#tooling-architect"><span class="lang-ko">5. Suit Architect (AI 건축)</span><span class="lang-en">5. Suit Architect (3D Builder)</span></a></li>
+            <li><a href="#tooling-debugger"><span class="lang-ko">6. Suit Debugger (버그 검사)</span><span class="lang-en">6. Suit Debugger (CBT Tester)</span></a></li>
+            <li><a href="#tooling-ops"><span class="lang-ko">7. Ops Agents (운영 조수)</span><span class="lang-en">7. Ops Agents (Read-Only Ops)</span></a></li>
+            <li><a href="#tooling-kit"><span class="lang-ko">8. AGY Dev Kit (개발 키트)</span><span class="lang-en">8. AGY Dev Kit (Agent Kit)</span></a></li>
+            <li><a href="#public-archive"><span class="lang-ko">9. 이전 공개 프로젝트</span><span class="lang-en">9. Earlier Public Work</span></a></li>
           </ul>
         </div>
       </aside>
 
       <div>
         <div style="margin-bottom:2rem;">
-          <p class="section-eyebrow">SUIT PUBLIC WIKI</p>
+          <p class="section-eyebrow">SIMPLE WIKI</p>
           <h1 class="section-title">
-            <span class="lang-ko">Suit 프로젝트 통합 아키텍처 독스</span>
-            <span class="lang-en">Suit Ecosystem Public Documentation</span>
+            <span class="lang-ko">누구나 쉽게 읽는 Suit 위키</span>
+            <span class="lang-en">Suit Project Simple Wiki</span>
           </h1>
           <p class="section-subtitle">
             <span class="lang-ko">
-              6개 저장소의 공개 가능한 기술 아키텍처, 모듈 경계, 검증 기준을 한 곳에 정리한 위키입니다. 각 Private 저장소 내부의 <code>docs/</code> 마크다운 위키와 동일한 기술 기준선으로 동기화됩니다.
+              복잡한 코드 용어는 최대한 줄이고, <strong>무엇을 만들었고 왜 그렇게 했는지</strong>만 깔끔하게 모았습니다.
             </span>
             <span class="lang-en">
-              Unified public-safe technical documentation covering module boundaries, invariants, and companion tools across all six Suit repositories. Synchronized with each repository's internal <code>docs/</code> wiki baseline.
+              A jargon-light guide explaining what we built across all six repositories and why each piece works the way it does.
             </span>
           </p>
         </div>
 
-        <!-- Section 1: Ecosystem -->
+        <!-- Section 1 -->
         <section class="docs-section" id="ecosystem">
           <h2>
-            <span class="lang-ko">1. 생태계 경계 &amp; 설계 철학</span>
-            <span class="lang-en">1. Ecosystem Boundaries &amp; Design Principles</span>
+            <span class="lang-ko">1. 꼭 지키는 4가지 약속 &amp; 6개 저장소</span>
+            <span class="lang-en">1. Four Core Promises &amp; Six Repositories</span>
           </h2>
           <p class="lang-ko">
-            Suit 프로젝트는 <strong>바닐라 클라이언트 무설치 접근성</strong>, <strong>20 TPS 메인 월드 성능 보호</strong>, <strong>PostgreSQL 트랜잭션 기반 결정론적 데이터 정합성</strong>, <strong>Pay-to-Win 배제</strong>를 핵심 원칙으로 삼습니다. 모든 기능은 단일 거대 프로젝트에 몰아넣지 않고 책임에 따라 6개 저장소로 엄격히 분리했습니다.
+            Suit는 <strong>① 모드 없이 일반 마인크래프트로 접속</strong>, <strong>② 렉 없는 쾌적한 서버</strong>, <strong>③ 돈·아이템 복사·증발 없는 정확한 저장</strong>, <strong>④ 현금 결제로 강해지지 않는 공정한 게임(No P2W)</strong> 네 가지를 가장 중요하게 생각합니다.
           </p>
           <p class="lang-en">
-            Suit is built around four non-negotiable rules: <strong>vanilla client accessibility</strong> (zero mandatory client mods), <strong>20 TPS main-world tick protection</strong>, <strong>deterministic PostgreSQL SSOT transactions</strong>, and <strong>strict non-Pay-to-Win gameplay</strong>. Concerns are separated cleanly across six repositories.
+            Suit follows four simple promises: <strong>1) play with vanilla Minecraft</strong>, <strong>2) keep the main world smooth</strong>, <strong>3) never lose or duplicate items</strong>, and <strong>4) no Pay-to-Win</strong>.
           </p>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Repository</th>
-                  <th>Stack</th>
-                  <th>Role &amp; Boundary</th>
+                  <th><span class="lang-ko">저장소</span><span class="lang-en">Repository</span></th>
+                  <th><span class="lang-ko">한 줄 설명</span><span class="lang-en">What It Does</span></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><code>peurandel/suit</code></td>
-                  <td>MC 26.3 · Fabric · Kotlin 2.4 · PG 16</td>
-                  <td>15-JAR modular server platform, Flyway schemas, Zanzibar ReBAC, GameTest harness</td>
+                  <td><span class="lang-ko">메인 우주 SF 마인크래프트 서버 (15개 독립 모듈)</span><span class="lang-en">Main space sci-fi Minecraft server (15 independent modules)</span></td>
                 </tr>
                 <tr>
                   <td><code>peurandel/suit-architect</code></td>
-                  <td>MC 26.3 · Kotlin · Gemini Live · MCP</td>
-                  <td>Zero-JiJ 3D architectural workspace, real-time voice/vision AI builder, optional server bridge</td>
+                  <td><span class="lang-ko">반투명 3D 미리보기와 AI 음성으로 기지를 짓는 건축 도구</span><span class="lang-en">3D ghost-preview &amp; voice AI builder (never modifies core server)</span></td>
                 </tr>
                 <tr>
                   <td><code>peurandel/suit-debugger</code></td>
-                  <td>MC 26.3 · Kotlin · Java Mixin</td>
-                  <td>Client-only packet manipulator, 24 CBT scenarios, 2-client TCP barrier sync</td>
+                  <td><span class="lang-ko">내 클라이언트만으로 연타·지연 버그를 찾아내는 테스트 도구</span><span class="lang-en">Client-only tester for lag, burst clicks, and 2-player races</span></td>
                 </tr>
                 <tr>
                   <td><code>peurandel/ops-agents</code></td>
-                  <td>TypeScript · Node 22 · SQLite FTS5</td>
-                  <td>Phase 0+1 read-only ops &amp; 4-channel JSONL chat audit sidecar (PII pre-masking)</td>
+                  <td><span class="lang-ko">직접 처벌하지 않고 개인정보를 가려 보고만 하는 운영 조수</span><span class="lang-en">Read-only ops &amp; chat audit sidecar with personal-info masking</span></td>
                 </tr>
                 <tr>
                   <td><code>peurandel/suit-hq</code></td>
-                  <td>Markdown · Governance SSOT</td>
-                  <td>Non-code operations philosophy, two-tier law, infrastructure benchmarks, launch roadmap</td>
+                  <td><span class="lang-ko">운영 철학, 규칙, 서버 비용 비교, 오픈 계획을 모은 기획 본부</span><span class="lang-en">Non-code HQ for rules, hosting benchmarks, and launch plans</span></td>
                 </tr>
                 <tr>
                   <td><code>peurandel/agy-dev-kit</code></td>
-                  <td>Python · Node · Markdown Skills</td>
-                  <td>18 shared Antigravity skills (pstack/ponytail/context-saver/memory-bank), 9 zero-token CLIs</td>
+                  <td><span class="lang-ko">여러 환경에서 똑같이 쓰는 AI 개발 스킬·보조 도구 모음</span><span class="lang-en">Shared AI agent skills and lightweight helper tools</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
         </section>
 
-        <!-- Section 2: 15-Module DAG -->
+        <!-- Section 2 -->
         <section class="docs-section" id="suit-platform">
           <h2>
-            <span class="lang-ko">2. Suit 3계층 15모듈 독립 JAR 아키텍처</span>
-            <span class="lang-en">2. Suit 3-Tier 15-JAR Modular Architecture</span>
+            <span class="lang-ko">2. 왜 서버를 15개 조각으로 나눴나요?</span>
+            <span class="lang-en">2. Why Split One Server Into 15 Pieces?</span>
           </h2>
           <p class="lang-ko">
-            <code>peurandel/suit</code>는 <strong>1 Core + 11 Service + 3 Feature = 15개 프로덕션 JAR</strong>과 테스트 전용 <code>:suit-integration-tests</code>로 구성됩니다. 각 모듈은 고유 <code>fabric.mod.json</code>, <code>ServiceLoader</code> 부트스트랩, 전용 패키지(0 Split Packages), 독립 Flyway 히스토리를 소유하며 <code>:suit-economy</code>, <code>:suit-storage</code>, <code>:suit-exosuit</code>, <code>:suit-planets</code> 간 직접 컴파일 결합이 0건입니다.
+            모든 기능을 큰 파일 하나에 넣으면 거래소 화면을 고치다 슈트 비행이 고장 날 수 있습니다. 그래서 레고 블록처럼 <strong>핵심 바닥 1개 + 주요 서비스 11개 + 확장 콘텐츠 3개</strong>로 나눴습니다.
           </p>
           <p class="lang-en">
-            <code>peurandel/suit</code> compiles into <strong>15 independent production Fabric JARs</strong> (1 Core + 11 Service + 3 Feature) plus a non-shipped <code>:suit-integration-tests</code> harness. Each module owns its <code>fabric.mod.json</code>, <code>ServiceLoader</code> entrypoint, package root (zero split packages), and Flyway history table with zero cross-coupling between leaf features.
+            Putting everything in one giant jar means a small shop tweak can break flying suits. Splitting into <strong>1 Core + 11 Service + 3 Feature</strong> modules keeps changes contained and easy to reason about.
           </p>
-<pre><code>                       ┌─► :suit-economy
-                       ├─► :suit-storage
-                       ├─► :suit-news-quest
-:suit-core ────────────┼─► :suit-social ──► :suit-zone ──► :suit-combat ──► :suit-exosuit
-  (7 Core APIs,        │                               ├──► :suit-vessel-core ──► :suit-mothership ──► :suit-research
-   Zanzibar, Dialogs,  │                               │                                          └──► :suit-planets
-   10 JiJ Runtime JARs)│                               └────────────────────────► :suit-guild-ships
-                       ├─► :suit-ops
-                       └─► :suit-discord</code></pre>
-          <h3>
-            <span class="lang-ko">3계층 명령어 &amp; MC 26.3 네이티브 Dialog (ADR-030)</span>
-            <span class="lang-en">3-Tier Command System &amp; Native MC 26.3 Dialogs (ADR-030)</span>
-          </h3>
+<pre><code>핵심 바닥 (Core)            : suit-core        (공통 도구 · 권한 · 명령어 · DB 연결)
+  ├─ 경제 · 창고 · 퀘스트    : economy · storage · news-quest
+  ├─ 사회 · 땅 · 전투 · 슈트 : social ──► zone ──► combat ──► exosuit
+  ├─ 우주 · 모선 · 연구 · 행성: vessel-core ──► mothership ──► research ──► planets
+  ├─ 길드 함선 결투          : guild-ships
+  └─ 운영 · 디스코드         : ops · discord</code></pre>
           <p class="lang-ko">
-            유저(<code>/menu</code>, <code>/claim</code>, <code>/bazaar</code>, <code>/ah</code>, <code>/hub</code>, <code>/suit</code>, <code>/settings</code>), 단일 운영(<code>/ops</code> + 15초 2단계 확인), 개발(<code>/suitdev</code>, PROD 기본 비활성) 3계층으로 15모듈 명령을 통합했습니다. <code>ADR-030</code>에서는 128-bit CSPRNG 단일 사용 논스를 적용한 MC 26.3 네이티브 <code>Dialog</code> 라이브러리와 27종 바닐라 커맨드 메모리 언로드(<code>VanillaCommandManager</code>)를 도입했습니다.
+            명령어도 헷갈리지 않게 <strong>일반 유저용</strong>(<code>/menu</code>, <code>/bazaar</code>, <code>/ah</code>, <code>/suit</code>, <code>/hub</code> 등), <strong>운영자용</strong>(<code>/ops</code> 하나에 통합), <strong>개발자용</strong>(<code>/suitdev</code>, 운영 서버에선 꺼짐) 3층으로 깔끔하게 정리했습니다.
           </p>
           <p class="lang-en">
-            All 15 modules converge under three command tiers: player commands (<code>/menu</code>, <code>/claim</code>, <code>/bazaar</code>, <code>/ah</code>, <code>/hub</code>, <code>/suit</code>, <code>/settings</code>), unified ops (<code>/ops</code> with 15s two-step confirmation), and dev-only <code>/suitdev</code> (disabled in PROD). <code>ADR-030</code> adds a native MC 26.3 Dialog library protected by 128-bit single-use nonces alongside non-reflective vanilla command unloading.
+            Commands are grouped into three clear tiers: player commands (<code>/menu</code>, <code>/bazaar</code>, <code>/ah</code>, <code>/suit</code>, <code>/hub</code>), one unified operator root (<code>/ops</code>), and dev-only tools (<code>/suitdev</code>, turned off in production).
           </p>
         </section>
 
-        <!-- Section 3: Data & Invariants -->
+        <!-- Section 3 -->
         <section class="docs-section" id="data-invariants">
           <h2>
-            <span class="lang-ko">3. PostgreSQL SSOT, 스레드 경계 &amp; 75대 불변조건</span>
-            <span class="lang-en">3. PostgreSQL SSOT, Thread Boundaries &amp; 75 Invariants</span>
+            <span class="lang-ko">3. 돈과 아이템, 서버 렉은 어떻게 지키나요?</span>
+            <span class="lang-en">3. How Items, Money, and Server Speed Stay Safe</span>
           </h2>
-          <p class="lang-ko">
-            Suit는 ORM 추상화를 제거하고 순수 JDBC <code>SuitTransaction</code>(<code>ADR-025</code>)과 동일 Primary HikariCP R/W 벌크헤드 풀(<code>ADR-026</code>)을 사용합니다. 모든 블로킹 I/O는 <code>Dispatchers.IO</code>에서 실행하고, 인벤토리·엔티티·GUI 상태 변경은 반드시 서버 스레드(<code>server.execute</code>)에서만 수행하며 세션 재검증을 거칩니다.
-          </p>
-          <p class="lang-en">
-            Suit runs on pure-JDBC <code>SuitTransaction</code> (<code>ADR-025</code>) over separate primary HikariCP read/write bulkhead pools (<code>ADR-026</code>). Blocking I/O is strictly isolated to <code>Dispatchers.IO</code>, while inventory, world, and GUI mutations run exclusively on the Minecraft server thread with active player session re-verification.
-          </p>
           <ul>
-            <li><strong>15 Independent Flyway Domains:</strong> 58 forward migrations + 58 verified explicit rollback SQL files (<code>UP → DOWN → RE-UP</code> verified on real PostgreSQL 16).</li>
-            <li><strong>Economic Conservation (<code>INV-CONS-001 ~ 006</code>):</strong> Every coin and item movement is backed by row-locked (<code>SELECT ... FOR UPDATE</code>) escrow or settlement ledgers.</li>
-            <li><strong>One-Time Settlement Delivery (<code>INV-CNC-005</code>):</strong> Strict <code>AVAILABLE → DELIVERING → DELIVERED</code> transitions; ambiguous stale <code>DELIVERING</code> rows are never auto-reissued and require audited operator resolution.</li>
-            <li><strong>Zanzibar ReBAC + Zookie (<code>INV-AUTHZ-001 ~ 002</code>):</strong> O(1) in-memory snapshot lookups for hot paths paired with causal <code>checkFresh</code> verification for privileged operations.</li>
+            <li><span class="lang-ko"><strong>모든 장부는 안전한 DB(PostgreSQL)에 보관:</strong> 게임 메모리에만 적어 두지 않고, 거래할 때마다 해당 줄을 잠근 뒤 한 번씩만 처리합니다.</span><span class="lang-en"><strong>Safe Database Ledger:</strong> Balances, orders, and deliveries live in PostgreSQL. Trades lock the row so two simultaneous clicks can't spend or duplicate the same item.</span></li>
+            <li><span class="lang-ko"><strong>멈춘 택배는 함부로 다시 보내지 않기:</strong> 지급 도중 서버가 꺼져 결과가 애매해진 기록은 절대 자동으로 재지급하지 않고, 운영자가 확인한 뒤에만 처리합니다.</span><span class="lang-en"><strong>No Blind Retries:</strong> If a delivery stops mid-way, the server never blindly sends a second copy—an operator reviews and resolves it safely.</span></li>
+            <li><span class="lang-ko"><strong>느린 일은 뒷방에서 처리:</strong> DB 읽기/쓰기와 디스코드 알림은 별도 작업 공간에서 돌리고, 실제 가방에 아이템을 넣을 때만 메인 서버로 돌아옵니다.</span><span class="lang-en"><strong>Keep the Main Thread Light:</strong> Slow database and Discord work runs in the background so the game stays responsive at 20 ticks per second.</span></li>
+            <li><span class="lang-ko"><strong>문제가 생기면 되돌릴 수 있는 DB 기록:</strong> 15개 모듈의 DB 변경 파일 58개마다 되돌리기(복구) 파일 58개를 짝지어 실제 데이터로 검증했습니다.</span><span class="lang-en"><strong>Reversible Database Changes:</strong> Every one of the 58 migrations ships with a tested rollback script verified on real PostgreSQL data.</span></li>
           </ul>
         </section>
 
-        <!-- Section 4: Verification -->
+        <!-- Section 4 -->
         <section class="docs-section" id="verification">
           <h2>
-            <span class="lang-ko">4. 검증 파이프라인 &amp; Mixin 규약</span>
-            <span class="lang-en">4. Verification Pipeline &amp; Mixin Governance</span>
+            <span class="lang-ko">4. 출시 전 자동으로 돌리는 검사</span>
+            <span class="lang-en">4. Automated Checks Before Any Change Merges</span>
           </h2>
-          <p class="lang-ko">
-            모든 PR과 감사 하드닝은 스킵 0건(<code>skipped == 0</code>)을 강제하는 CI 게이트를 통과해야 합니다.
-          </p>
-          <p class="lang-en">
-            Every PR and hardening wave passes an automated CI gate that forbids skipped tests (<code>skipped == 0</code>) and verifies binary Mixin targets.
-          </p>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Gate</th>
-                  <th>Scope &amp; Result</th>
+                  <th><span class="lang-ko">검사 종류</span><span class="lang-en">Check</span></th>
+                  <th><span class="lang-ko">쉬운 설명 &amp; 결과</span><span class="lang-en">Result</span></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><code>fastUnitTest</code></td>
-                  <td>52 suites · 263/263 pure unit tests (no DB required)</td>
+                  <td><span class="lang-ko">빠른 기본 검사</span><span class="lang-en">Fast Unit Tests</span></td>
+                  <td><span class="lang-ko">DB 없이 핵심 규칙만 빠르게 확인 — <strong>263/263 통과</strong></span><span class="lang-en">Quick logic checks without a DB — <strong>263/263 passed</strong></span></td>
                 </tr>
                 <tr>
-                  <td><code>test</code> (Full PG16)</td>
-                  <td>16 modules · 106 suites · 544/544 passed (0 skipped) including concurrency barriers &amp; 58-migration UP/DOWN/RE-UP</td>
+                  <td><span class="lang-ko">전체 + 실제 DB 검사</span><span class="lang-en">Full DB &amp; Race Tests</span></td>
+                  <td><span class="lang-ko">동시 클릭·복구 테스트까지 건너뜀 0건 — <strong>544/544 통과</strong></span><span class="lang-en">Includes concurrency &amp; 58-script rollbacks — <strong>544/544 passed (0 skipped)</strong></span></td>
                 </tr>
                 <tr>
-                  <td><code>runGameTest</code></td>
-                  <td>32/32 Headless Server GameTests (~7s) exercising real MC 26.3 server runtime &amp; Mixins</td>
+                  <td><span class="lang-ko">실제 서버 테스트</span><span class="lang-en">Headless Server Tests</span></td>
+                  <td><span class="lang-ko">화면 없는 진짜 마인크래프트 서버를 약 7초 만에 띄워 확인 — <strong>32/32 통과</strong></span><span class="lang-en">Boots a real MC 26.3 server in ~7s — <strong>32/32 passed</strong></span></td>
                 </tr>
                 <tr>
-                  <td><code>verifyMixinConventions</code> &amp; <code>mixin_manifest.py</code></td>
-                  <td>49 audited Mixins (34 Java + 15 legacy Kotlin allowlist), 0 <code>@Redirect</code>, 0 <code>@Overwrite</code>, 0 reflection, <code>javap</code> SHA-256 baseline</td>
-                </tr>
-                <tr>
-                  <td><code>verifyModuleJars</code></td>
-                  <td>15 independent production JARs, 0 split packages, pinned internal dependency bounds</td>
+                  <td><span class="lang-ko">원본 연결 안전 검사</span><span class="lang-en">Mixin Safety Checks</span></td>
+                  <td><span class="lang-ko">49개 연결 지점 점검 — 충돌 위험 방식(<code>@Redirect</code> 등) <strong>0건</strong></span><span class="lang-en">49 audited hooks — <strong>0</strong> risky overrides or reflection</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
         </section>
 
-        <!-- Section 5: Suit Architect -->
+        <!-- Section 5 -->
         <section class="docs-section" id="tooling-architect">
-          <h2>5. <code>suit-architect</code> — AI Voice/Vision &amp; MCP 3D Builder</h2>
-          <p class="lang-ko">
-            <code>peurandel/suit</code> 본체를 일절 수정하지 않는 비 Jar-in-Jar(<code>META-INF/jars</code> 0건) 3모듈(<code>:protocol</code>, <code>:client</code>, <code>:server-bridge</code>) 건축 플랫폼입니다.
-          </p>
-          <p class="lang-en">
-            A three-module (<code>:protocol</code>, <code>:client</code>, <code>:server-bridge</code>), zero-Jar-in-Jar 3D building platform that integrates with Suit purely via runtime soft hooks.
-          </p>
+          <h2>5. Suit Architect — <span class="lang-ko">말로 설명하고 미리 보며 짓는 건축 도구</span><span class="lang-en">Voice &amp; Preview 3D Builder</span></h2>
           <ul>
-            <li><strong>Procedural Engine:</strong> 15 building primitives, semantic layer stack, 30-step Undo/Redo, <code>.nbt</code> / <code>.schem</code> (v2/v3) / Suit BPO codecs, and Suit SF palettes.</li>
-            <li><strong>Real-Time Multimodal Voice:</strong> Gemini Live WebSocket (16kHz/24kHz PCM, 1 FPS viewport JPEG, instant barge-in), OpenAI Realtime WS, and HTTP REST fallback.</li>
-            <li><strong>Local MCP Bridge:</strong> Loopback-only <code>127.0.0.1</code> Streamable HTTP server secured by a CSPRNG bearer token (<code>0600</code>).</li>
-            <li><strong>TPS-Safe Server Bridge:</strong> Vanilla-client transparent, adaptive throttle at <code>MSPT &gt; 35ms</code>, per-op block cap, and automatic rollback on disconnect or <code>F9</code> panic.</li>
+            <li><span class="lang-ko"><strong>미리보기 우선:</strong> 블록을 바로 놓지 않고 반투명 3D 모양으로 먼저 보여 줍니다. 마음에 들 때 <code>K</code>로 확정하고 <code>U</code>로 최대 30단계까지 되돌립니다.</span><span class="lang-en"><strong>Preview First:</strong> Every AI or brush edit appears as a 3D ghost until you press <code>K</code>. Undo goes back 30 steps.</span></li>
+            <li><span class="lang-ko"><strong>실시간 AI 음성·화면:</strong> <code>V</code>를 누르고 말하면 지금 보는 화면을 이해해 모양을 수정합니다. 말하는 도중 다시 말해도 바로 멈추고 새 지시를 듣습니다.</span><span class="lang-en"><strong>Live Voice &amp; Vision:</strong> Hold <code>V</code> to talk to Gemini Live or OpenAI Realtime—speaking interrupts the AI immediately to adjust the build.</span></li>
+            <li><span class="lang-ko"><strong>안전장치:</strong> <code>F9</code> 한 번이면 즉시 멈추고 되돌립니다. 내 PC 전용 연결(MCP)은 외부에서 못 들어오게 비밀 토큰으로 잠그고, 서버 렉이 생기면 자동으로 속도를 줄입니다.</span><span class="lang-en"><strong>Built-in Safety:</strong> <code>F9</code> stops and rolls back instantly; the local MCP bridge is loopback-only with a secret token; the optional server helper slows down automatically if the server gets busy.</span></li>
           </ul>
         </section>
 
-        <!-- Section 6: Suit Debugger -->
+        <!-- Section 6 -->
         <section class="docs-section" id="tooling-debugger">
-          <h2>6. <code>suit-debugger</code> — Client-Only Packet &amp; CBT Verifier</h2>
-          <p class="lang-ko">
-            무수정 프로덕션 Suit 서버의 프로토콜 경계·동시성·전투 손맛을 단시간에 검증하는 순수 클라이언트 전용 Fabric 모드입니다.
-          </p>
-          <p class="lang-en">
-            A client-only Fabric mod built to verify unmodified production Suit servers under packet faults, timing races, and dual-client contention.
-          </p>
+          <h2>6. Suit Debugger — <span class="lang-ko">클라이언트만으로 버그를 찾는 검사기</span><span class="lang-en">Client-Only Bug Tester</span></h2>
           <ul>
-            <li><strong>Safety-First Arming:</strong> Defaults to <code>DISARMED</code>; auto-disarms on server <code>JOIN</code>/<code>DISCONNECT</code> and instant <code>F9</code> panic.</li>
-            <li><strong>24 CBT Scenarios + JSON Reload:</strong> Covers Economy/Bazaar/SignGui (6), Exosuit/Armory (6), SF Combat v2 (6), and Zone/Storage/Network (6) with automated <code>.md</code> + <code>.json</code> assertion reports.</li>
-            <li><strong>Packet Pipeline &amp; 2P Sync:</strong> Pure Java <code>ConnectionPacketMixin</code> isolated strictly to <code>PacketFlow.CLIENTBOUND</code>, supporting <code>DROP</code>/<code>DELAY</code>/<code>BURST</code>/<code>MUTATE</code> and millisecond TCP barrier sync across two clients.</li>
+            <li><span class="lang-ko"><strong>평소엔 꺼짐:</strong> 서버에 들어오거나 나갈 때 항상 꺼진 상태로 초기화되고, <code>F9</code>를 누르면 즉시 중단됩니다.</span><span class="lang-en"><strong>Safe by Default:</strong> Always resets to OFF on join/disconnect, with an instant <code>F9</code> panic button.</span></li>
+            <li><span class="lang-ko"><strong>24종 기본 시나리오:</strong> 거래소 연타, 슈트 탈착 버그, 전투 탄약 복사, 보호구역 우회를 자동으로 시험하고 결과 파일(<code>.md</code>/<code>.json</code>)을 만듭니다.</span><span class="lang-en"><strong>24 Built-In Scenarios:</strong> Tests Bazaar spam, armor swaps, ammo dupes, and zone bypasses automatically and writes clear pass/fail reports.</span></li>
+            <li><span class="lang-ko"><strong>2인 동시 테스트:</strong> 클라이언트 두 대가 같은 밀리초에 같은 창고나 무기고를 열어 경쟁 버그를 잡을 수 있습니다.</span><span class="lang-en"><strong>2-Player Simultaneous Race:</strong> Two clients trigger actions in the exact same millisecond to catch race conditions.</span></li>
           </ul>
         </section>
 
-        <!-- Section 7: Ops Agents -->
+        <!-- Section 7 -->
         <section class="docs-section" id="tooling-ops">
-          <h2>7. <code>ops-agents</code> — Phase 0+1 Read-Only Ops &amp; Chat Audit Sidecar</h2>
-          <p class="lang-ko">
-            Suit 서버와 분리된 TypeScript 사이드카로, 자동 제재나 RCON 실행 없이 관측·채팅 감사·운영 브리핑만 수행합니다.
-          </p>
-          <p class="lang-en">
-            An independent TypeScript sidecar enforcing strict Phase 0+1 read-only boundaries: zero auto-punishments, zero automated RCON writes.
-          </p>
+          <h2>7. Ops Agents — <span class="lang-ko">읽기만 하고 보고하는 운영 조수</span><span class="lang-en">Read-Only Ops Helper</span></h2>
           <ul>
-            <li><strong>PII Pre-Masking &amp; FTS5:</strong> Masks phone numbers, emails, account patterns, and URLs before external LLM inspection; indexes 30-day masked logs in SQLite FTS5.</li>
-            <li><strong>6-Axis Launch Readiness:</strong> Checks read-only PostgreSQL canary, Flyway schema drift, Prometheus metrics, chat ingestion, Discord connectivity, and backup freshness.</li>
-            <li><strong>Evidence-Based Phase 2 Gate:</strong> Automation is barred until operator-labeled findings reach ≥ 30 samples at ≥ 95% precision.</li>
+            <li><span class="lang-ko"><strong>자동 처벌 없음:</strong> 직접 유저를 밴하거나 채금하지 않고, 이상 징후와 일일 브리핑만 디스코드로 보냅니다.</span><span class="lang-en"><strong>No Auto-Punishment:</strong> Never bans, mutes, or sends RCON commands—only posts briefings and alerts for human review.</span></li>
+            <li><span class="lang-ko"><strong>개인정보 보호:</strong> 전화번호·이메일·계좌·링크는 외부 AI에게 보내기 전에 먼저 가립니다.</span><span class="lang-en"><strong>Privacy First:</strong> Strips phone numbers, emails, account patterns, and links before any external AI check.</span></li>
+            <li><span class="lang-ko"><strong>높은 기준:</strong> 운영자가 맞다/틀리다를 30건 이상 판정하고 정확도 95%를 넘기기 전까지는 자동화를 검토하지 않습니다.</span><span class="lang-en"><strong>Strict Promotion Bar:</strong> Requires at least 30 human-labeled checks at 95%+ accuracy before considering any automation.</span></li>
           </ul>
         </section>
 
-        <!-- Section 8: agy-dev-kit -->
+        <!-- Section 8 -->
         <section class="docs-section" id="tooling-kit">
-          <h2>8. <code>agy-dev-kit</code> — Shared Agent Skills &amp; Zero-Token CLI Toolkit</h2>
+          <h2>8. AGY Dev Kit — <span class="lang-ko">여러 환경에서 공유하는 AI 작업 키트</span><span class="lang-en">Shared AI Agent Kit</span></h2>
           <p class="lang-ko">
-            여러 계정·클라우드 VM·로컬 워크스테이션에서 일관된 엔지니어링 규율을 공유하는 Antigravity 네이티브 워크스페이스 키트입니다.
+            작은 수정은 가볍게(<code>ponytail</code>), 큰 기능이나 중요한 버그는 꼼꼼하게(<code>pstack</code>) 처리하도록 돕는 18개 스킬과, 긴 로그를 줄여 토큰을 아껴 주는 9개 보조 명령어를 하나로 묶었습니다.
           </p>
           <p class="lang-en">
-            An Antigravity-native workspace kit sharing consistent engineering discipline across cloud VMs, multiple accounts, and local workstations.
+            Bundles 18 focused skills—keeping small fixes minimal (<code>ponytail</code>) and complex work rigorous (<code>pstack</code>)—alongside 9 lightweight helper commands that trim verbose logs and recover context automatically.
           </p>
-          <ul>
-            <li><strong>3-Tier Mode Routing:</strong> Mutually exclusive <code>pstack</code> (rigorous playbooks + proof) and <code>ponytail</code> (minimal single-scope diff) modes, always subordinate to target repository rules.</li>
-            <li><strong>18 Skills &amp; 9 CLI Shims:</strong> Includes <code>agy-map</code> (AST/symbol outlines), <code>agy-ctx</code> (FTS5 log offload), <code>agy-mem</code> (Korean+English epistemic memory with secret defense), <code>agy-rc</code>/<code>agy-rc-hook</code> (zero-token compaction recovery), <code>agy-tokens</code>, and <code>agy-watch</code>.</li>
-          </ul>
         </section>
 
-        <!-- Section 9: Public Archive -->
+        <!-- Section 9 -->
         <section class="docs-section" id="public-archive">
           <h2>
-            <span class="lang-ko">9. 공개 아카이브 &amp; 이전 프로젝트</span>
-            <span class="lang-en">9. Public Archive &amp; Earlier Works</span>
+            <span class="lang-ko">9. 이전 공개 프로젝트</span>
+            <span class="lang-en">9. Earlier Public Project</span>
           </h2>
           <p class="lang-ko">
-            현재 공개되어 있는 마인크래프트 관련 이전 프로젝트도 GitHub에서 확인할 수 있습니다:
+            지금 Suit의 외골격 슈트 아이디어가 처음 시작된 공개 데이터팩도 GitHub에 남아 있습니다:
             <a href="https://github.com/peurandel/Customizable-IronMan-DataPack" target="_blank" rel="noopener"><code>Customizable-IronMan-DataPack</code></a>
-            (인게임에서 자신만의 아이언맨 슈트를 커스터마이징하는 데이터팩 — 현재 Suit 외골격 슈트 아키텍처의 초기 아이디어 뿌리가 된 프로젝트).
+            (게임 안에서 나만의 아이언맨 슈트를 직접 만들어 입는 데이터팩).
           </p>
           <p class="lang-en">
-            Earlier public Minecraft projects remain accessible on GitHub, including
-            <a href="https://github.com/peurandel/Customizable-IronMan-DataPack" target="_blank" rel="noopener"><code>Customizable-IronMan-DataPack</code></a>
-            — an in-game customizable Iron Man suit datapack that planted the early conceptual seed for Suit's modular exosuit armory.
+            The early spark behind Suit's modular exosuits is still public on GitHub:
+            <a href="https://github.com/peurandel/Customizable-IronMan-DataPack" target="_blank" rel="noopener"><code>Customizable-IronMan-DataPack</code></a>.
           </p>
         </section>
       </div>
@@ -320,7 +266,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© 2026 peurandel · Suit Project Ecosystem</span>
+      <span>© 2026 peurandel · Suit Project</span>
       <div class="footer-links">
         <a href="../index.html">Home</a>
         <a href="../posts/index.html">Posts</a>
